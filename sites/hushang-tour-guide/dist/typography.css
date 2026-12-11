@@ -1,0 +1,97 @@
+/* Reading uses a sans-serif UI family; calligraphy is reserved for the brand. */
+:root {
+  --font-ui: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+  --font-brand: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", serif;
+  --muted: #56665d;
+  font-family: var(--font-ui);
+  font-synthesis: weight;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button, input, select, textarea { font-family: var(--font-ui); }
+h1, h2, h3, h4, .footer-brand { font-family: var(--font-ui); }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.4; letter-spacing: .015em; }
+p { line-height: 1.75; }
+.brand { font-family: var(--font-brand); font-weight: 700; font-size: 2rem; letter-spacing: .08em; }
+.brand-mark { display: flex; align-items: center; }
+.brand-mark svg { width: 62px; height: 48px; stroke-width: 1.5; }
+.nav-wrap nav > * { font-size: 1.0625rem; font-weight: 600; letter-spacing: .025em; line-height: 1.5; }
+.nav-wrap nav .active { font-weight: 700; }
+.core-card { min-width: 0; }
+.core-copy { min-width: 0; }
+.core-copy h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: .025em; margin-bottom: 8px; }
+.core-copy p { font-size: 1rem; font-weight: 400; line-height: 1.6; white-space: normal; text-wrap: pretty; }
+.shortcuts button { font-size: 1rem; font-weight: 600; }
+.section-head h2 { font-size: 1.375rem; letter-spacing: .015em; }
+.text-button { font-size: .9375rem; font-weight: 500; line-height: 1.5; }
+.continue-copy h3, .recommend-empty h3 { font-size: 1.5rem; font-weight: 700; }
+.continue-copy p, .recommend-empty p, dialog p { font-size: 1rem; color: #56665d; }
+.eyebrow { color: #816123; font-size: .875rem; letter-spacing: .035em; }
+.primary { font-size: 1rem; font-weight: 600; letter-spacing: .015em; }
+.guest-label { font-size: .875rem; color: #51644d; }
+.stats strong { font-family: var(--font-ui); font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.stats button > span:last-child { font-size: .9375rem; font-weight: 500; }
+.overview-note { font-size: .875rem; color: #55694f; }
+footer { font-size: .875rem; color: #636d62; }
+.footer-brand { font-weight: 600; }
+.filters button { font-size: .9375rem; font-weight: 500; }
+.tag { font-size: .875rem; color: #79602d; }
+.timeline h3 { font-family: var(--font-ui); font-size: 1rem; }
+.timeline h4 { font-size: 1.0625rem; }
+.timeline p { font-size: 1rem; color: #56665d; }
+.timeline time, .update-detail time { font-size: .875rem; color: #5e6d60; }
+.update-body, .detail-meta { font-size: 1rem; line-height: 1.85; color: #475c4e; }
+.announcement { font-size: .9375rem; }
+dialog h2 { font-size: 1.5rem; }
+
+@media (max-width: 1200px) {
+  .nav-wrap { gap: 20px; }
+  .brand { font-size: 1.75rem; gap: 10px; }
+  .brand-mark svg { width: 48px; height: 40px; }
+  .nav-wrap nav > * { padding-inline: 10px; font-size: 1rem; }
+  .core-copy h2 { font-size: 1.5rem; }
+  .core-copy p { font-size: .9375rem; }
+  .shortcuts button { font-size: .9375rem; }
+  .section-head h2 { font-size: 1.25rem; }
+}
+
+@media (max-width: 900px) {
+  .nav-wrap nav > * { font-size: 1rem; }
+  .core-copy h2 { font-size: 1.375rem; white-space: nowrap; }
+  .core-copy p { font-size: 1rem; }
+  .continue-copy h3 { font-size: 1.5rem; }
+  .scenic-thumb { background-size: cover; }
+}
+
+@media (max-width: 600px) {
+  .brand { font-size: 1.625rem; gap: 8px; }
+  .brand-mark svg { width: 42px; height: 34px; }
+  .nav-wrap nav { column-gap: 3px; }
+  .nav-wrap nav > * { font-size: .875rem; padding: 9px 5px; letter-spacing: 0; }
+  .core-grid { grid-template-columns: 1fr; gap: 12px; }
+  .core-card { flex-direction: row; align-items: center; min-height: 106px; padding: 20px; gap: 16px; }
+  .feature-icon { display: flex; margin: 0; }
+  .feature-icon svg { width: 38px; height: 38px; }
+  .core-copy h2 { font-size: 1.375rem; margin-bottom: 6px; }
+  .core-copy p { font-size: 1rem; }
+  .card-art { opacity: .08; }
+  .shortcuts button { font-size: .875rem; }
+  .section-head { gap: 10px; }
+  .section-head h2 { font-size: 1.1875rem; }
+  .text-button { font-size: .875rem; }
+  .continue-copy h3 { font-size: 1.375rem; }
+  .continue-copy p, .recommend-empty p { font-size: 1rem; }
+  .continue-body { gap: 14px; align-items: flex-start; }
+  .scenic-thumb { width: 32%; height: 146px; }
+  .continue-copy { min-width: 0; flex: 1; }
+  .primary { font-size: 1rem; padding-inline: 20px; }
+  .stats button > span:last-child { font-size: .875rem; }
+  .stats strong { font-size: 1.625rem; }
+  .recommend-empty h3 { font-size: 1.375rem; }
+  .filters button { font-size: .875rem; }
+  .announcement { font-size: .875rem; }
+}
