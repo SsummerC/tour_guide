@@ -23,7 +23,9 @@ npm run dev
 
 ## 数据与后续对接
 
-`dist/data.json` 为当前公开数据入口。默认数组为空。公告记录字段为 `id,type,status,publishedAt,effectiveAt,homeVisible,homeUntil,title,summary,body,module,scope`，时间必须使用包含时区的 ISO 8601 字符串。`status` 仅 `published` 公开展示；正文采用纯文本渲染，避免任意 HTML 注入。
+`dist/data.json` 为当前公开数据入口。已按需求发布首条平台通知：“该网站计划于2027年1月1日上线”。公告记录字段为 `id,type,status,publishedAt,effectiveAt,homeVisible,homeUntil,title,summary,body,module,scope`，可选 `plannedLaunch` 使用 `YYYY-MM-DD` 格式。其他时间必须使用包含时区的 ISO 8601 字符串。`status` 仅 `published` 公开展示；正文采用纯文本渲染，避免任意 HTML 注入。
+
+用户从首页公告或顶部铃铛进入 `#updates` 平台更新中心。电脑端为左侧分类时间轴、右侧详情；手机端列表与详情同页切换。首页公告展示到期只退出首页，更新中心继续保留公开记录。后续公告目前通过修改公开 JSON 并发布代码维护，不提供匿名写入或浏览器本地伪发布。
 
 当前为前端首版，未提供账户、课程、题库、考试、后台管理及真实学习数据服务。未开放功能明确提示。未来后端必须在返回数据前过滤非公开记录并验证权限；前端筛选不构成访问控制。为避免泄露，静态 JSON 只能放公开数据，不能放草稿、个人数据或密钥。
 
