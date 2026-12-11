@@ -6,6 +6,15 @@
 .course-heading h1 { font-size: 1.875rem; margin: 3px 0 5px; font-weight: 700; }
 .course-heading p { font-size: .9375rem; color: #5e6b59; }
 .course-scope { border: 1px solid #decfae; background: #fff7e7; color: #806533; border-radius: 22px; padding: 7px 14px; font-size: .875rem; white-space: nowrap; position: relative; z-index: 1; }
+.course-scope { display: flex; flex-direction: column; gap: 6px; border-radius: 12px; font-size: .75rem; }
+.course-scope select { background: transparent; color: #24573e; border: 0; font: inherit; font-size: .9375rem; font-weight: 600; min-height: 30px; max-width: 260px; cursor: pointer; }
+.course-scope select:focus-visible { outline: 2px solid #b18b37; outline-offset: 3px; }
+.scene-count { font-size: .75rem; color: #73806d; margin: -3px 0 12px; line-height: 1.6; }
+.scene-cluster { display: grid; place-items: center; width: 38px; height: 38px; border: 3px solid #fffdf0; border-radius: 50%; background: #176143; color: #fff; font-size: .875rem; font-weight: 700; box-shadow: 0 0 0 5px #17614328; }
+.scene-cluster.knowledge { background: #9e792d; box-shadow: 0 0 0 5px #9e792d28; }.scene-cluster.child { background: #2886c9; box-shadow: 0 0 0 5px #2886c928; }
+.cluster-points { max-height: 230px; overflow-y: auto; font-family: var(--font-ui); }.cluster-points > strong { display: block; margin-bottom: 8px; }.cluster-points button { display: block; width: 100%; padding: 9px 2px; text-align: left; border-bottom: 1px solid #e8e6da; color: #24573e; }.cluster-points button:hover { background: #edf3e4; }.cluster-points small { display: block; color: #73806d; margin-top: 3px; }
+.scene-children small { display: block; color: #73806d; margin-top: 3px; font-size: .75rem; font-weight: 400; }
+#scene-selection-copy a { font-size: .75rem; color: #506f4c; text-decoration: underline; display: inline-block; margin-bottom: 10px; }
 .course-workspace { display: grid; grid-template-columns: minmax(0,1fr) 346px; gap: 18px; height: clamp(540px,calc(100dvh - 252px),760px); margin-top: 22px; }
 .map-panel { border: 1px solid #dddcca; background: #eaf0dd; border-radius: 16px; overflow: hidden; position: relative; min-width: 0; min-height: 420px; isolation: isolate; }
 #shanghai-map { height: 100%; width: 100%; background: #eff0df; font-family: var(--font-ui); }
