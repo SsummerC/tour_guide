@@ -1,0 +1,7 @@
+.prd_work/
+导游备考PRD_Word/
+*.zip
+node_modules/
+sites/**/.git/
+*.tar.gz
+.DS_Store

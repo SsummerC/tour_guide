@@ -1,0 +1,3 @@
+export const categories=['全部','资料更新','功能上线','考试资讯','平台通知'];
+export function publicUpdates(items,now=Date.now()) {return items.filter(x=>x.status==='published'&&categories.includes(x.type)&&Number.isFinite(Date.parse(x.publishedAt))&&Date.parse(x.publishedAt)<=now&&Number.isFinite(Date.parse(x.effectiveAt))&&Date.parse(x.effectiveAt)<=now).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||String(b.id).localeCompare(String(a.id)));}
+export function latestAnnouncement(items,now=Date.now()){return publicUpdates(items,now).find(x=>x.homeVisible&&(!x.homeUntil||(Number.isFinite(Date.parse(x.homeUntil))&&Date.parse(x.homeUntil)>now)))||null;}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123f35"><meta name="description" content="沪上导游，上海导游口语备考平台。课程讲解、题目练习、全真模拟，一站开启学习。"><title>沪上导游 · 首页</title><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<a class="skip" href="#main">跳至主要内容</a>
+<header class="header"><div class="nav-wrap"><a class="brand" href="#home" aria-label="沪上导游首页"><span class="brand-mark" aria-hidden="true">♜</span><span>沪上导游</span></a><nav aria-label="主导航"><a href="#home" class="active" aria-current="page">首页</a><button data-module="课程讲解">课程讲解</button><button data-module="题目练习">题目练习</button><button data-module="全真模拟">全真模拟</button><button data-module="学习中心">学习中心</button></nav><div class="account"><a href="#updates" class="icon-button" aria-label="平台更新中心" data-icon="bell"></a><button class="avatar" data-module="个人账户" aria-label="个人账户" data-icon="user"></button></div></div></header>
+<main id="main" tabindex="-1">
+<div id="home-view">
+<div id="announcement" class="announcement" hidden></div>
+<section class="hero" aria-label="上海城市主视觉"><h1 class="sr-only">从认识上海，到讲好上海。</h1><span class="mobile-slogan" aria-hidden="true">从认识上海，<br>到讲好上海。</span></section>
+<div class="content">
+<section class="core-grid" aria-label="学习功能">
+<button class="core-card course" data-module="课程讲解"><span class="feature-icon" data-icon="map"></span><span class="core-copy"><h2>课程讲解</h2><p>上海景点学习 · 路线式沉浸讲解</p></span><span class="card-art mountain" aria-hidden="true">亭</span></button>
+<button class="core-card practice" data-module="题目练习"><span class="feature-icon" data-icon="mic"></span><span class="core-copy"><h2>题目练习</h2><p>分类练习 · 开口作答 · AI 即时反馈</p></span><span class="card-art" data-icon="notebook" aria-hidden="true"></span></button>
+<button class="core-card exam" data-module="全真模拟"><span class="feature-icon" data-icon="clipboard"></span><span class="core-copy"><h2>全真模拟</h2><p>还原考试流程 · 限时作答 · 综合报告</p></span><span class="card-art" data-icon="camera" aria-hidden="true"></span></button>
+</section>
+<section class="shortcuts" aria-label="快捷入口">
+<button data-module="课程讲解"><span data-icon="pin"></span>上海景点地图</button><button data-module="高频考点"><span data-icon="chart"></span>高频考点</button><button data-module="我的收藏"><span data-icon="star"></span>我的收藏</button><button data-module="练习记录"><span data-icon="clock"></span>练习记录</button><button data-module="考试大纲"><span data-icon="book"></span>考试大纲</button><button data-action="guide"><span data-icon="help"></span>使用指南</button>
+</section>
+<div class="learning-grid">
+<section class="panel continue"><div class="section-head"><h2><span data-icon="play"></span>继续学习</h2><button class="text-button" data-module="学习记录">查看全部 <span aria-hidden="true">›</span></button></div><div class="continue-body"><div class="scenic-thumb" role="img" aria-label="上海龙华寺风景"></div><div class="continue-copy"><span class="eyebrow">你的上海学习之旅</span><h3>从第一站开始</h3><p>还没有学习记录，去发现上海的故事。</p><button class="primary" data-module="课程讲解"><span data-icon="play"></span>开始学习</button></div></div></section>
+<section class="panel overview"><div class="section-head"><h2><span data-icon="chart"></span>我的学习概览</h2><span class="guest-label">未登录</span></div><div class="stats"><button data-module="学习中心"><span data-icon="book"></span><strong>—</strong><span>已学景点</span></button><button data-module="练习记录"><span data-icon="mic"></span><strong>—</strong><span>口语练习</span></button><button data-module="模拟记录"><span data-icon="clipboard"></span><strong>—</strong><span>模拟考试</span></button><button data-module="模拟报告"><span data-icon="award"></span><strong>—</strong><span>最近模拟得分</span></button></div><p class="overview-note">登录后，在这里查看你的每一步成长</p></section>
+</div>
+<section class="recommend"><div class="section-head"><h2><span data-icon="compass"></span>推荐学习</h2><button class="text-button" data-module="课程讲解">更多景点 <span aria-hidden="true">›</span></button></div><div id="recommendations" class="recommendations"><div class="recommend-empty"><div class="empty-art" aria-hidden="true"><span data-icon="compass"></span></div><div><h3>下一站，发现上海</h3><p>景点课程正在准备中，发布后将在这里为你推荐。</p><button class="text-button" data-action="guide">先了解如何开始学习 <span aria-hidden="true">›</span></button></div><div class="scenic-strip" aria-hidden="true"></div></div></div></section>
+<footer><span class="footer-brand">沪上导游</span><span>一城风华，娓娓道来</span><span>上海导游口语备考平台</span></footer>
+</div></div>
+<section id="updates-view" class="updates content" hidden><div class="page-heading"><button class="text-button" data-action="home">‹ 返回首页</button><h1>平台更新中心</h1></div><div id="update-filters" class="filters" aria-label="更新分类"></div><div id="updates-content"></div></section>
+</main>
+<dialog id="module-dialog" aria-labelledby="dialog-title"><button class="close" aria-label="关闭">×</button><span class="dialog-icon" data-icon="compass"></span><h2 id="dialog-title"></h2><div id="dialog-content"></div><button class="primary close-dialog">知道了</button></dialog>
+<script type="module" src="./app.js"></script></body></html>
