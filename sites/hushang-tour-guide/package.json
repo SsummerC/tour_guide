@@ -1,1 +1,1 @@
-{"name":"hushang-tour-guide","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node server.mjs","check":"node --check dist/app.js && node --test tests/home.test.mjs"}}
+{"name":"hushang-tour-guide","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node server.mjs","check":"node --check dist/app.js && node --check dist/course-map.js && node --test"}}

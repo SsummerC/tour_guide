@@ -1,4 +1,5 @@
 import {categories,publicUpdates,latestAnnouncement} from './domain.js';
+import {showCourseMap} from './course-map.js';
 const paths={bell:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4',user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21v-2a8 8 0 0 1 16 0v2Z',map:'M9 4 3 7v14l6-3 6 3 6-3V4l-6 3-6-3Z M9 4v14 M15 7v14',mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0Z M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8',clipboard:'M9 4H5v18h14V4h-4 M9 2h6v4H9Z M8 11l2 2 4-4 M8 18h7',notebook:'M6 3h14v19H4V5h2 M8 1v5 M12 1v5 M16 1v5 M8 11h8 M8 16h6',camera:'M3 5h14v10H3Z M17 8l5-3v10l-5-3 M10 15v7 M6 22l4-7 4 7',pin:'M18 8c0 5-6 10-6 10S6 13 6 8a6 6 0 1 1 12 0Z M12 6v4 M10 8h4 M5 17l-2 5h18l-2-5',chart:'M3 15h3v7H3Z M10 10h3v12h-3Z M17 3h3v19h-3Z',star:'m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1Z',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 5v7l5 3',book:'M12 5C8 2 5 2 2 4v16c3-2 6-2 10 1 4-3 7-3 10-1V4c-3-2-6-2-10 1Z M12 5v16',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 8a3 3 0 1 1 4 3c-1 0-1 1-1 3 M12 18h.01',play:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M10 8l6 4-6 4Z',award:'M18 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0 M8 14l-2 8 6-3 6 3-2-8 M12 5l1 2 2 1-2 1-1 3-1-3-2-1 2-1Z',compass:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M16 8l-3 5-5 3 3-5Z'};
 Object.assign(paths,{megaphone:'M3 10v5h4l11 5V5L7 10H3Z M7 15l2 6h3l-2-5 M21 9v7',calendar:'M3 5h18v17H3Z M3 10h18 M7 2v5 M17 2v5 M7 14h3 M14 14h3 M7 18h3',document:'M5 2h10l4 4v16H5Z M14 2v5h5 M8 11h8 M8 15h8 M8 19h5',box:'M3 6l9-4 9 4v12l-9 4-9-4Z M3 6l9 5 9-5 M12 11v11'});
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.compass}"/></svg>`;
@@ -8,8 +9,8 @@ const date=s=>new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'nu
 let data={updates:[],recommendations:[]},loadFailed=false,filter='全部',selected=null,mobileDetail=false,timelineScroll=0;
 const categoryIcon={'全部':'compass','资料更新':'document','功能上线':'box','考试资讯':'calendar','平台通知':'megaphone'};
 const dialog=document.querySelector('dialog');
-function moduleMessage(name){document.querySelector('#dialog-title').textContent=name;document.querySelector('#dialog-content').innerHTML=name==='使用指南'?'<p>欢迎来到沪上导游，让我们一步步开启备考。</p><ol><li>课程讲解：按景点与路线学习上海故事。</li><li>题目练习：分类作答，练习口语表达。</li><li>全真模拟：按考试流程完成限时演练。</li><li>学习中心：回顾记录与学习进度。</li></ol><p>当前为首页首版，课程、题库、模拟及账户服务将在相应模块发布后开放。平台更新可通过顶部铃铛查看。</p>':`<p>${escape(name)}暂未开放。相关模块发布后，这里将直接进入对应功能。</p><p>你可以先阅读使用指南，或通过顶部铃铛查看平台更新。</p>`;dialog.showModal();}
-document.addEventListener('click',e=>{const module=e.target.closest('[data-module]');if(module)moduleMessage(module.dataset.module);const action=e.target.closest('[data-action]')?.dataset.action;if(action==='guide')moduleMessage('使用指南');if(action==='home')location.hash='home';if(action==='retry')load();if(action==='back-list'){mobileDetail=false;renderUpdates();document.querySelector('#updates-timeline [aria-pressed="true"]')?.focus();}if(e.target.closest('.close,.close-dialog'))dialog.close();});
+function moduleMessage(name){document.querySelector('#dialog-title').textContent=name;document.querySelector('#dialog-content').innerHTML=name==='使用指南'?'<p>欢迎来到沪上导游，让我们一步步开启备考。</p><ol><li>课程讲解：按景点与路线学习上海故事。</li><li>题目练习：分类作答，练习口语表达。</li><li>全真模拟：按考试流程完成限时演练。</li><li>学习中心：回顾记录与学习进度。</li></ol><p>上海景点地图和平台更新中心已开放。景区内部课程、题库、模拟及账户服务将在后续开放。</p>':`<p>${escape(name)}暂未开放。相关模块发布后，这里将直接进入对应功能。</p><p>你可以先阅读使用指南，或通过顶部铃铛查看平台更新。</p>`;dialog.showModal();}
+document.addEventListener('click',e=>{const module=e.target.closest('[data-module]');if(module){if(module.dataset.module==='课程讲解')location.hash='map';else moduleMessage(module.dataset.module);}const action=e.target.closest('[data-action]')?.dataset.action;if(action==='guide')moduleMessage('使用指南');if(action==='home')location.hash='home';if(action==='retry')load();if(action==='back-list'){mobileDetail=false;renderUpdates();document.querySelector('#updates-timeline [aria-pressed="true"]')?.focus();}if(e.target.closest('.close,.close-dialog'))dialog.close();});
 document.querySelector('.account a[href="#updates"]').addEventListener('click',()=>{filter='全部';selected=null;mobileDetail=false;timelineScroll=0;if(location.hash==='#updates')renderUpdates();});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 function renderAnnouncement(){
@@ -62,6 +63,14 @@ function renderUpdates(){
     if(matchMedia('(max-width: 760px)').matches)container.querySelector('h2').focus({preventScroll:true});
   });
 }
-function route(){const updates=location.hash==='#updates';document.querySelector('#home-view').hidden=updates;document.querySelector('#updates-view').hidden=!updates;document.title=`沪上导游 · ${updates?'平台更新中心':'首页'}`;const home=document.querySelector('nav a');home.classList.toggle('active',!updates);if(updates){home.removeAttribute('aria-current');renderUpdates();}else home.setAttribute('aria-current','page');}
+function route(){
+ const updates=location.hash==='#updates',course=location.hash==='#map';
+ document.querySelector('#home-view').hidden=updates||course;
+ document.querySelector('#updates-view').hidden=!updates;
+ document.querySelector('#course-view').hidden=!course;
+ document.title=`沪上导游 · ${updates?'平台更新中心':course?'上海景点地图':'首页'}`;
+ document.querySelectorAll('nav a').forEach(a=>{const current=a.getAttribute('href')===(course?'#map':updates?'#updates':'#home');a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ if(updates)renderUpdates();if(course)showCourseMap();
+}
 async function load(){loadFailed=false;try{const r=await fetch('./data.json',{cache:'no-store'});if(!r.ok)throw Error();const value=await r.json();if(!Array.isArray(value.updates)||!Array.isArray(value.recommendations))throw Error();data=value;}catch{data={updates:[],recommendations:[]};loadFailed=true;}renderAnnouncement();route();}
 window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0});});route();load();

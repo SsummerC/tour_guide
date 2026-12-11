@@ -1,0 +1,125 @@
+import {regions,knowledge,searchScenes,findScene,syllabusUrl} from './scene-data.js';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 0 1 14 0Z"/><circle cx="12" cy="9" r="2"/></svg>';
+const book='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C8 2 5 2 2 4v16c3-2 6-2 10 1 4-3 7-3 10-1V4c-3-2-6-2-10 1Z M12 5v16"/></svg>';
+let map,layer,markerLayer,libraryPromise,initPromise,selected=null,tab='exam',expanded=new Set(),mode='center',matches=[],search='',loadErrors=0,loadedTiles=0;
+const visibility={region:true,knowledge:true,child:true};
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function leaflet(){
+ if(window.L)return Promise.resolve(window.L);
+ if(!libraryPromise)libraryPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./vendor/leaflet/leaflet.js';s.onload=()=>resolve(window.L);s.onerror=()=>{libraryPromise=null;s.remove();reject(Error('library'));};document.head.append(s);});
+ return libraryPromise;
+}
+export async function showCourseMap(){
+ const root=document.querySelector('#course-view');
+ if(!root.dataset.ready){build(root);root.dataset.ready='true';}
+ if(!initPromise)initPromise=init().catch(()=>{initPromise=null;document.querySelector('#map-error').hidden=false;document.querySelector('#map-error p').textContent='地图组件暂时未加载，请重试。右侧考点目录仍可使用。';});
+ await initPromise;
+ if(map){map.invalidateSize();updateMarkers();}
+}
+function build(root){
+ root.innerHTML=`<div class="course-banner"><div class="content course-heading"><div><span class="course-kicker">课程讲解</span><h1>上海景点地图</h1><p>从城市位置出发，认识景区与核心考点</p></div><span class="course-scope">中文类 · 2026 年考试范围</span></div></div>
+ <div class="content course-workspace"><section class="map-panel" aria-label="上海景点学习地图">
+ <div id="shanghai-map" tabindex="0" aria-label="可拖拽的上海地图，使用方向键移动，使用加减键缩放"></div>
+ <div class="map-top"><div class="map-search"><label for="course-query" class="sr-only">搜索景区、景点或历史名称</label><span aria-hidden="true">⌕</span><input id="course-query" type="search" placeholder="搜索景区、景点或历史名称" autocomplete="off" aria-controls="scene-search-results" aria-expanded="false"><div id="scene-search-results" class="search-results" hidden></div></div><div class="map-view-switch" aria-label="地图视角"><button data-view="city" aria-pressed="false">全市视图</button><button data-view="center" class="selected" aria-pressed="true">中心城区</button></div></div>
+ <div class="north" aria-label="地图上方为北"><b>北</b><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M15 2 28 35 15 27 2 35Z" fill="currentColor"/></svg></div>
+ <div class="map-tools" aria-label="地图工具"><button data-map-action="zoom-in" aria-label="放大地图"><span aria-hidden="true">＋</span>放大</button><button data-map-action="zoom-out" aria-label="缩小地图"><span aria-hidden="true">−</span>缩小</button><button data-map-action="reset"><span aria-hidden="true">◎</span>重置视角</button><details class="map-layers"><summary><span aria-hidden="true">▱</span>图层</summary><div>${[['region','考试景区'],['knowledge','综合知识地点'],['child','子景点']].map(([key,label])=>`<label><input type="checkbox" data-layer="${key}" aria-label="${label}" checked>${label}</label>`).join('')}</div></details></div>
+ <div class="map-legend" aria-label="标记图例"><span><i class="legend-region"></i>考试景区（5）</span><span><i class="legend-knowledge"></i>综合知识地点</span><span><i class="legend-child"></i>子景点（放大后）</span></div>
+ <div id="map-error" class="map-error" hidden><p>底图暂时未加载，仍可使用右侧考点目录。</p><button data-map-action="retry">重新加载底图</button></div>
+ </section>
+ <aside class="scene-panel" aria-label="景点分类导航"><div class="scene-panel-heading"><h2>${book}景点分类导航</h2><a href="${syllabusUrl}" target="_blank" rel="noopener">查看大纲</a></div><div class="scene-tabs" aria-label="景点分类"><button data-scene-tab="exam" class="selected" aria-pressed="true">考试景区（5）</button><button data-scene-tab="knowledge" aria-pressed="false">综合知识</button></div><div id="scene-list" class="scene-list"></div><div class="scene-selection" hidden><div id="scene-selection-copy"><strong>选择一个景区</strong><p>点击地图标记或右侧目录，查看所含考点</p></div><button id="scene-open" class="primary" disabled>查看景区考点</button><p id="scene-status" class="scene-status" role="status"></p></div></aside>
+ </div><div class="content course-footnote"><span>拖拽地图 · 滚轮缩放 · 地标为学习定位参考</span><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">反馈地图位置</a></div>`;
+ document.querySelector('#course-query').addEventListener('input',e=>{search=e.target.value;renderSearch();});
+ document.querySelector('#course-query').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSearch();e.target.blur();}
+  if(e.key==='Enter'&&matches.length){e.preventDefault();select(matches[0].id);closeSearch();}
+  if(e.key==='ArrowDown'&&matches.length){e.preventDefault();document.querySelector('#scene-search-results button')?.focus();}
+ });
+ root.addEventListener('click',e=>{
+  const scene=e.target.closest('[data-scene]');if(scene){select(scene.dataset.scene);closeSearch();}
+  const t=e.target.closest('[data-scene-tab]');if(t){tab=t.dataset.sceneTab;renderList();}
+  const v=e.target.closest('[data-view]');if(v)view(v.dataset.view);
+  const a=e.target.closest('[data-map-action]')?.dataset.mapAction;
+  if(a==='zoom-in'&&map)map.zoomIn();if(a==='zoom-out'&&map)map.zoomOut();if(a==='reset')view('center');if(a==='retry')retry();
+ });
+ root.addEventListener('change',e=>{if(e.target.matches('[data-layer]')){visibility[e.target.dataset.layer]=e.target.checked;updateMarkers();}});
+ document.addEventListener('click',e=>{if(!e.target.closest('.map-search'))closeSearch();});
+ document.querySelector('#scene-open').onclick=()=>{
+  const s=findScene(selected);if(!s)return;
+  const parent=regions.find(x=>x.id===(s.parentId||s.id));
+  if(parent){expanded.add(parent.id);tab='exam';renderList();const button=document.querySelector(`#scene-list [data-scene="${parent.children[0].id}"]`);button?.scrollIntoView({block:'nearest',behavior:reduced()?'instant':'smooth'});document.querySelector('#scene-status').textContent='已展开景区考点目录。景区讲解课程将在后续开放。';}
+ };
+ renderList();
+}
+async function init(){
+ const L=await leaflet();
+ map=L.map('shanghai-map',{zoomControl:false,attributionControl:true,minZoom:9,maxZoom:18,scrollWheelZoom:true,zoomSnap:.5,maxBounds:[[30.65,120.75],[31.95,122.25]],maxBoundsViscosity:.75});
+ map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+ layer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',updateWhenIdle:true,keepBuffer:2}).addTo(map);
+ layer.on('tileload',()=>{loadedTiles++;document.querySelector('#map-error').hidden=true;});
+ layer.on('tileerror',()=>{loadErrors++;if(loadErrors>=4&&loadedTiles===0)document.querySelector('#map-error').hidden=false;});
+ markerLayer=L.layerGroup().addTo(map);
+ L.control.scale({position:'bottomleft',imperial:false,maxWidth:90}).addTo(map);
+ map.on('zoomend',updateMarkers);view('center');
+}
+function view(name){
+ mode=name;document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('selected',b.dataset.view===name);b.setAttribute('aria-pressed',b.dataset.view===name);});
+ if(!map)return;
+ const bounds=name==='city'?[[30.98,120.98],[31.50,121.85]]:[[31.173,121.438],[31.246,121.502]];
+ map.fitBounds(bounds,{paddingTopLeft:name==='city'?[40,70]:[80,90],paddingBottomRight:name==='city'?[40,70]:[80,80],animate:!reduced(),maxZoom:name==='city'?10.5:13});
+}
+function retry(){
+ loadErrors=0;loadedTiles=0;document.querySelector('#map-error').hidden=true;
+ if(map)layer.redraw();else{initPromise=null;showCourseMap();}
+}
+function marker(scene,type){
+ const active=scene.id===selected;
+ const compact=map.getZoom()<12&&!active;
+ const alignLeft=['bund','people','natural','xintiandi'].includes(scene.id);
+ const html=`<span class="scene-marker ${type} ${alignLeft?'label-left':''} ${compact?'compact':''} ${active?'is-selected':''}">${pin}${type==='child'||compact?'':`<span>${esc(scene.short||scene.name)}</span>`}</span>`;
+ const icon=window.L.divIcon({className:'scene-marker-wrap',html,iconSize:[30,34],iconAnchor:[15,30]});
+ const m=window.L.marker(scene.latlng,{icon,title:scene.name,keyboard:true,riseOnHover:true,zIndexOffset:active?1000:type==='region'?500:0});
+ m.bindTooltip(scene.name,{direction:'top',offset:[0,-25]});m.on('click',()=>select(scene.id));m.addTo(markerLayer);
+}
+function updateMarkers(){
+ if(!map||!markerLayer)return;markerLayer.clearLayers();
+ const zoom=map.getZoom(),s=findScene(selected),parent=s?.parentId||s?.id;
+ if(visibility.region)regions.forEach(p=>marker(p,'region'));
+ if(visibility.knowledge)knowledge.filter(p=>p.latlng).forEach(p=>marker(p,'knowledge'));
+ if(visibility.child&&zoom>=15){for(const p of [...regions,...knowledge])if(p.id===parent||zoom>=16)for(const c of p.children||[])if(c.latlng)marker(c,'child');}
+ // Ensure a searched, precisely located subpoint remains visible even below the detail zoom.
+ if(s?.type==='child'&&s.latlng&&visibility.child&&zoom<15)marker(s,'child');
+}
+function select(id){
+ const s=findScene(id);if(!s)return;selected=id;
+ const p=regions.find(x=>x.id===(s.parentId||id))||knowledge.find(x=>x.id===(s.parentId||id));
+ tab=regions.some(x=>x.id===(s.parentId||id))?'exam':'knowledge';
+ if(p?.children?.length)expanded.add(p.id);
+ renderList();
+ const position=s.latlng||p?.latlng;
+ if(position&&map)map.flyTo(position,s.type==='child'&&s.latlng?16:s.type==='region'?14:14,{animate:!reduced(),duration:.7});
+ document.querySelector('.scene-selection').hidden=false;
+ document.querySelector('#scene-selection-copy').innerHTML=`<strong>${esc(s.name)}</strong><p>${esc(s.type==='child'?s.parentName:(s.summary||'考试景点目录'))}</p>`;
+ const button=document.querySelector('#scene-open');button.disabled=!regions.some(x=>x.id===(s.parentId||id));button.textContent='查看景区考点';
+ document.querySelector('#scene-status').textContent=s.type==='child'&&!s.latlng?'该考点暂定位至所属景区，尚未配置独立坐标。':!position?'该知识主题未设置独立地图标记，可在目录中查看范围。':'已定位。当前开放地图与考点目录，景区课程将在后续开放。';
+ updateMarkers();
+ const row=document.querySelector(`#scene-list [data-scene="${id}"]`);if(row)row.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+function renderList(){
+ document.querySelectorAll('[data-scene-tab]').forEach(b=>{const current=b.dataset.sceneTab===tab;b.classList.toggle('selected',current);b.setAttribute('aria-pressed',current);});
+ const root=document.querySelector('#scene-list');
+ const rows=tab==='exam'?regions:knowledge;
+ root.innerHTML=rows.map(p=>{
+  const open=expanded.has(p.id),current=selected===p.id||p.children?.some(c=>c.id===selected);
+  return `<div class="scene-group ${current?'current':''}"><button class="scene-row" data-scene="${p.id}" ${p.children?.length?`aria-expanded="${open}"`:''}>${p.image?`<img src="./assets/scenes/${p.image}.webp" alt="" width="94" height="60">`:`<span class="knowledge-icon">${book}</span>`}<span><strong>${esc(p.name)}</strong><small>${esc(p.summary)}</small></span><span class="scene-chevron" aria-hidden="true">${open?'⌄':'›'}</span></button>${open&&p.children?.length?`<ul class="scene-children">${p.children.map(c=>`<li><button data-scene="${c.id}" class="${selected===c.id?'selected':''}">${pin}<span>${esc(c.name)}</span><span aria-hidden="true">›</span></button></li>`).join('')}</ul>`:''}</div>`;
+ }).join('');
+ // A second click collapses an open group's directory without losing the map selection.
+ root.querySelectorAll('.scene-row[aria-expanded="true"]').forEach(b=>b.addEventListener('click',e=>{if(selected===b.dataset.scene){expanded.delete(b.dataset.scene);renderList();e.stopPropagation();}}));
+}
+function closeSearch(){document.querySelector('#scene-search-results').hidden=true;document.querySelector('#course-query').setAttribute('aria-expanded','false');}
+function renderSearch(){
+ const root=document.querySelector('#scene-search-results');matches=searchScenes(search);root.hidden=!search.trim();
+ document.querySelector('#course-query').setAttribute('aria-expanded',!root.hidden);
+ root.innerHTML=matches.length?matches.slice(0,10).map(s=>`<button data-scene="${s.id}">${pin}<span><strong>${esc(s.name)}</strong><small>${esc(s.parentName|| (s.type==='region'?'考试景区':'综合知识'))}</small></span></button>`).join(''):'<p>没有找到相关景点，试试“和平饭店”或“龙华”。</p>';
+ root.querySelectorAll('button').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();document.querySelector('#course-query').focus();}if(e.key==='ArrowDown'){e.preventDefault();b.nextElementSibling?.focus();}if(e.key==='ArrowUp'){e.preventDefault();if(b.previousElementSibling)b.previousElementSibling.focus();else document.querySelector('#course-query').focus();}}));
+}
