@@ -1,4 +1,4 @@
-name: Deploy homepage
+name: Publish website redirect
 on:
   push:
     branches: [main]
@@ -20,12 +20,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - run: npm run check
         working-directory: sites/hushang-tour-guide
+      - name: Create redirect to server-backed website
+        run: |
+          mkdir -p public-redirect
+          cat > public-redirect/index.html <<'HTML'
+          <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=https://hushang-tour-guide-study.publicring64.chatgpt.site/"><title>沪上导游</title><a href="https://hushang-tour-guide-study.publicring64.chatgpt.site/">打开沪上导游官方网站</a></html>
+          HTML
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: sites/hushang-tour-guide/dist
+          path: public-redirect
       - uses: actions/deploy-pages@v4
         id: deployment
+

@@ -1,1 +1,11 @@
-{"name":"hushang-tour-guide","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node server.mjs","check":"node --check dist/app.js && node --check dist/course-map.js && node --test"}}
+{
+  "name": "hushang-tour-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build.mjs && node server.mjs",
+    "check": "node --check dist/app.js && node --check dist/account.js && node --check worker/api.js && node --check dist/course-map.js && node --test",
+    "build": "node scripts/build.mjs"
+  }
+}
