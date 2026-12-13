@@ -1,4 +1,4 @@
-import {showLonghua} from './longhua.js?v=8';
+import {showLonghua} from './longhua.js?v=9';
 import {openAccount} from './account.js?v=7';
 import {categories,publicUpdates,latestAnnouncement} from './domain.js';
 import {showCourseMap} from './course-map.js?v=8';
