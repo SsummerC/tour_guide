@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {existsSync} from 'node:fs';
+import {narration,stops,kingImages} from '../dist/longhua-data.js';
+test('complete user narration retains five sections and final paragraphs',()=>{assert.equal(narration.length,5);const all=narration.map(n=>n.text).join('\n');for(const phrase of ['高40.64米','七环铁圈','九狮砖雕和凤凰牡丹','金刚杵杵在地上','二十位天神','十八罗汉','大慈悲父','108下','咸丰年间','谢谢大家！'])assert.ok(all.includes(phrase),phrase);assert.ok(narration.every(n=>n.text.length>100));});
+test('every panorama stop maps to a valid complete narration section',()=>{for(const s of stops){assert.ok(narration.some(n=>n.id===s.section));if(s.x){assert.ok(s.x>0&&s.x<100&&s.y>0&&s.y<100);}if(s.image)assert.ok(existsSync(new URL(`../dist/assets/longhua-course/${s.image}.webp`,import.meta.url)));}});
+test('four Heavenly Kings gallery preserves exterior, Maitreya, kings and Weituo assets',()=>{assert.deepEqual(kingImages.map(p=>p.image),['kings','maitreya','four-kings','weituo']);for(const p of kingImages)assert.ok(existsSync(new URL(`../dist/assets/longhua-course/${p.image}.webp`,import.meta.url)));});
