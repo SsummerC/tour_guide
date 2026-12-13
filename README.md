@@ -79,3 +79,5 @@ npm run dev
 `knowledge-template.js` 为通用视图：`renderKnowledgePage` 接收上下文标题、面包屑、当前 lesson、看点列表、返回入口及可选热点；lesson 包含 `id/title/category/image/summary/cards/example`，每个 card 可提供 `title/icon/text/fullWidth` 或 `rows`。卡片默认两列，长文本或 rows 可独占一行，不限制数量。`tianwang-adapter.js` 将原 `tianwang-data.js` 转为通用格式，原数据不变，象征寓意、文化内涵与三条民间习俗完整保留。后续殿堂可复用模板并提供自己的适配数据。
 
 `tianwang.js` 保留原路由和学习操作，`tianwang.css` 限定知识页面样式。知识速记、组织讲解和自主讲解草稿作为轻量入口保留；自主讲解尚未接入录音或 AI 评分，草稿仅在本次弹窗保留，不自动改变账户进度或生成练习成绩。
+
+龙华寺全景左下角原图中的四项工具已接入同位置的真实按钮，右下角重复工具栏已移除。支持左键/触摸拖动、滚轮缩放、加减键缩放、方向键平移与 Home 重置；缩放范围为 100%–300%。地图、透明建筑热点与工具点击区域共用同一画布变换，拖动结束不触发建筑选择，图层按钮控制热点显隐。
