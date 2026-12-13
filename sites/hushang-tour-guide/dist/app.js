@@ -1,4 +1,4 @@
-import {showTianwang} from './tianwang.js?v=13';
+import {showTianwang} from './tianwang.js?v=14';
 import {showLonghua} from './longhua.js?v=12';
 import {openAccount} from './account.js?v=7';
 import {categories,publicUpdates,latestAnnouncement} from './domain.js';
