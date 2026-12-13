@@ -1,0 +1,12 @@
+export const hallReference='第二进是天王殿。正中供奉的依然是弥勒佛，但这是他的“真身像”——天冠弥勒，头戴五佛冠，法相庄严。周围是四大天王，他们手里的宝剑、琵琶、宝伞、宝幢，寓意着“风调雨顺”。背后是韦陀菩萨，手执金刚杵杵在地上，说明本寺院不能为云游僧人免费提供挂单。';
+export const hallFramework=[{title:'建筑地位',text:'第二进殿堂，明末建筑，殿前悬挂“天王殿”匾额。'},{title:'主尊与天王',text:'中央为天冠弥勒，周围四大天王，法器寓意“风调雨顺”。'},{title:'护法与文化',text:'背后供奉韦陀菩萨，金刚杵在地，常作挂单习俗的传统解释。'}];
+// Positions are percentages of the user-provided P1 illustration, not real-world orientations.
+export const figures=[
+ {id:'maitreya',name:'天冠弥勒',badge:'弥勒佛真身像',position:'天王殿正中（四大天王之间）',formalName:'天冠弥勒（弥勒佛“真身像”）',appearance:'头戴五佛冠，结跏趺坐，法相庄严。',attributeLabel:'姿态法印',attribute:'一手结印，一手托法器，体现佛教造像的庄严仪轨。',symbol:'象征慈悲、智慧与包容，也寄寓对未来光明世界的期待。',culture:'第二进天王殿正中供奉的是天冠弥勒。与山门前常见的布袋弥勒相比，这尊像更具佛教殿堂造像的庄严感，体现出从民间亲近形象到佛国净土意象的转换。头戴宝冠、端坐莲台，既强调弥勒作为未来佛的尊贵身份，也使游客在参观时更直观地理解龙华寺天王殿的礼佛空间与文化内涵。',hotspot:[40,71,22,8]},
+ {id:'guangmu',name:'广目天王',badge:'四大天王之一',position:'西方（面向大殿时的左侧）',formalName:'广目天王（梵名毗楼博叉）',appearance:'红色脸，呈怒相，威猛有力。',attributeLabel:'所持法器',attribute:'左手执镇妖珠，右手缠绕龙蛇。',symbol:'象征“顺”，有观察世间、护持安定、驱除邪祟之意。',culture:'广目天王以广阔的视野洞察世界，能够观察众生、分辨善恶，手中龙蛇象征降伏邪魔，镇妖珠寓意驱除灾害、护佑平安，体现佛教慈悲护世、维护社会安宁的精神。',hotspot:[7,77,22,8]},
+ {id:'zengzhang',name:'增长天王',badge:'四大天王之一',position:'南方（面向大殿时的右前方）',formalName:'增长天王',appearance:'褐脸凶相，威严勇猛。',attributeLabel:'手中法器',attribute:'手持宝剑。',symbol:'象征“风”，寓意增长善根、护持佛法。',culture:'增长天王守护南方，以宝剑护法除障，象征正法增长、众生善根增长，护持佛法的弘扬与传承。',hotspot:[72,77,24,8]},
+ {id:'duowen',name:'多闻天王',badge:'四大天王之一',position:'北方（面向大殿时的左后方）',formalName:'多闻天王',appearance:'白脸笑相，威严中寓慈和。',attributeLabel:'手中法器',attribute:'左手捧宝塔，右手执宝幢。',symbol:'象征“雨”，寓意护持佛法、广施福泽。',culture:'多闻天王守护北方，精通佛法，闻法广博，故名“多闻”。他既能镇护佛法、护持道场，又寓意广施福泽、润泽众生，体现了护法与赐福的双重内涵。',hotspot:[16,27,22,8]},
+ {id:'chiguo',name:'持国天王',badge:'四大天王之一',position:'东方（面向大殿时的右后方）',formalName:'持国天王',appearance:'蓝脸和悦相，庄严威武。',attributeLabel:'手中法器',attribute:'手持琵琶。',symbol:'象征“调”，寓意调和众生、护持国土。',culture:'持国天王守护东方，以音乐感化众生，代表护国安民与调和秩序，寓意以和顺之力化解纷争、维系社会安定。',hotspot:[65,27,22,8]},
+ {id:'weituo',name:'韦陀菩萨',badge:'佛寺护法神',position:'天王殿后部（天冠弥勒背后）',formalName:'韦陀菩萨（护法神）',appearance:'披甲持杵，神韵庄严，体现护法威仪。',attributeLabel:'姿态法器',attribute:'常见为手执金刚杵而立，象征守护寺院、护持佛法。',symbol:'象征护法、守戒与护持道场，也体现佛教中守护清净修行空间的意义。',culture:'韦陀菩萨是中国佛寺中常见的重要护法形象，通常安置在天王殿后部，与前方供奉的天冠弥勒相对应。其披甲持杵、威严肃立，体现了守护佛法、护持道场的职责。在民间讲解中，韦陀手中金刚杵的不同姿态，也常被赋予与寺院礼仪相关的解释，因此这一形象既有宗教意义，也富有传统文化内涵。',hotspot:[37,21,27,7],customs:[['指向天空','表示可以三天免单，吃饭不要钱。'],['横着','表示一天可以免单。'],['指向地面','表示你可以进，但如果是吃饭的话，就不能免费化缘了。']]}
+];
+export function figureById(id){return figures.find(f=>f.id===id)||null;}

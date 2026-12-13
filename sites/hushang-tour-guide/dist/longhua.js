@@ -51,7 +51,7 @@ function render(){
  }
  panel.innerHTML=html;panel.scrollTop=0;sync();
 }
-function selectBuilding(id){if(!stops.some(s=>s.id===id))return;if(selected===id){selected=null;view='overview';render();return;}selected=id;photo=0;view='building';render();root.querySelector('#lh-status').textContent=`已选中${stops.find(s=>s.id===id).name}，右侧显示对应考点。`;}
+function selectBuilding(id){if(id==='tianwang'){location.hash='longhua/tianwang';return;}if(!stops.some(s=>s.id===id))return;if(selected===id){selected=null;view='overview';render();return;}selected=id;photo=0;view='building';render();root.querySelector('#lh-status').textContent=`已选中${stops.find(s=>s.id===id).name}，右侧显示对应考点。`;}
 function mapAction(b){
  if(b.dataset.map==='layers'){const visible=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(visible));root.querySelector('.lh-hotspots').classList.toggle('labels-hidden',!visible);return;}
  zoom=b.dataset.map==='reset'?1:Math.max(1,Math.min(2.5,zoom+(b.dataset.map==='in'?.25:-.25)));
