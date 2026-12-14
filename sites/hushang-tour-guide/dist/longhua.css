@@ -36,13 +36,4 @@
 @media(min-width:1000px){.lh-page #longhua-view{padding:18px 24px 20px;gap:16px}}
 @media(max-width:760px){.lh-banner{background-position:right center;background-size:auto 100%}.lh-heading h1{font-size:32px}.lh-free-label{display:none}}
 
-.lh-viewport{display:block;overflow:hidden;background:#ffe7b8}.lh-world{position:absolute;left:50%;top:50%;width:max(calc(100cqw + 2px),calc(min(100cqw,128.103cqh)*1.32));height:max(calc(100cqh + 2px),calc(min(78.062cqw,100cqh)*1.28));transform:translate(calc(-50% + var(--pan-x,0px)),calc(-50% + var(--pan-y,0px))) scale(var(--zoom,1));transform-origin:center;will-change:transform;background:#ffe7b8;overflow:hidden}.lh-tree-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.lh-canvas{position:absolute;left:50%;top:50%;margin:0;width:min(100cqw,128.103cqh);transform:translate(-50%,-50%);transform-origin:center}
-
-.lh-canvas>img{mask-image:linear-gradient(to right,transparent,#000 1.2%,#000 98.8%,transparent)}
-
-/* Continuous garden border from a single outpaint, never a repeating pattern. */
-.lh-world{--map-w:min(100cqw,128.103cqh);--map-h:min(78.062cqw,100cqh);--world-w:max(calc(100cqw + 2px),calc(var(--map-w)*1.32));--world-h:max(calc(100cqh + 2px),calc(var(--map-h)*1.28));width:var(--world-w);height:var(--world-h)}
-.lh-garden-extension{position:absolute;inset:0;pointer-events:none;border-style:solid;border-width:calc((var(--world-h) - var(--map-h))/2) calc((var(--world-w) - var(--map-w))/2);border-image-source:url('./assets/longhua-course/garden-extension-v17.png');border-image-slice:75 110 95 110;border-image-repeat:stretch;border-image-outset:1px;background:#ffe8b9}
-.lh-canvas>img{mask-image:none}
-
-.lh-canvas>img{clip-path:inset(.35%);mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}
+.lh-viewport{display:block;overflow:hidden;background:#ffedc7}.lh-world{position:absolute;left:50%;top:50%;width:max(100cqw,138.91cqh);aspect-ratio:1478/1064;transform:translate(calc(-50% + var(--pan-x,0px)),calc(-50% + var(--pan-y,0px))) scale(var(--zoom,1));transform-origin:center;will-change:transform}.lh-canvas{position:absolute;inset:0;margin:0;width:100%;height:100%;aspect-ratio:1478/1064;transform:none}.lh-canvas>img{width:100%;height:100%;object-fit:contain;mask-image:none;clip-path:none}.lh-map-tools{left:1.62%;top:70.1%;width:12.25%;height:22.5%;padding:.5% 0}
