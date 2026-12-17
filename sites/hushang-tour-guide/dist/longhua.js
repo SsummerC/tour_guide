@@ -1,7 +1,7 @@
 import {zoomAt,clampPan} from './map-camera.js?v=16';
 import {narration,stops,kingImages} from './longhua-data.js?v=8';
-import {overview,routeHighlights} from './longhua-overview.js?v=9';
-import {mapPolygons,routeKeywords,overviewLead} from './longhua-ui-data.js?v=18';
+import {overview} from './longhua-overview.js?v=9';
+import {mapPolygons,overviewLead} from './longhua-ui-data.js?v=18';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=n=>`./assets/longhua-course/${n}.webp`;
 let root,dialog,view='overview',selected=null,photo=0,zoom=1,panX=0,panY=0,lastRoute=null,ignoreClickUntil=0;
@@ -27,7 +27,7 @@ export function showLonghua(){
   if(b.hasAttribute('data-practice'))practice();
 
  });
- window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#longhua')){dialog.close();document.body.classList.remove('lh-page');lastRoute=null;}});
+ window.addEventListener('hashchange',()=>{if(location.hash!=='#longhua')root.querySelector('video')?.pause();if(!location.hash.startsWith('#longhua')){dialog.close();document.body.classList.remove('lh-page');lastRoute=null;}});
  root.addEventListener('keydown',e=>{const p=e.target.closest('[data-stop]');if(p&&['Enter',' '].includes(e.key)){e.preventDefault();selectBuilding(p.dataset.stop);}if(e.key==='Escape'&&selected){view='overview';selected=null;render();}});
  const viewport=root.querySelector('.lh-viewport');let drag=null;
  viewport.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('[data-map]'))return;drag={x:e.clientX,y:e.clientY,left:panX,top:panY,id:e.pointerId,moved:false};});
@@ -43,10 +43,10 @@ export function showLonghua(){
  if(lastRoute!==location.hash){view='overview';selected=null;photo=0;lastRoute=location.hash;if(location.hash==='#longhua/tianwang'){view='building';selected='tianwang';}}
  render();applyCamera();
 }
-function routeTimeline(){return `<section class="lh-timeline"><h3>考点导览 <small>推荐学习顺序</small></h3><ol>${routeHighlights.map((r,i)=>`<li><details><summary><span class="lh-step">${i+1}</span><span><strong>${r.title}</strong><small>${routeKeywords[i].join(' · ')}</small></span><time>${r.duration}</time><span class="lh-chevron" aria-hidden="true">⌄</span></summary><div class="lh-expanded"><p>${esc(r.summary)}</p><h4>完整参考讲解</h4>${narration[i].text.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div></details></li>`).join('')}</ol></section>`;}
+function guideVideo(){return `<section class="lh-guide-video" aria-label="天王殿沉浸式导览视频"><h3>天王殿沉浸式导览</h3><video controls playsinline preload="metadata" poster="${asset('kings')}" aria-label="龙华寺·天王殿沉浸式导览"><source src="./media/longhua-tianwang-v19.mp4" type="video/mp4">您的浏览器不支持视频播放，<a href="./media/longhua-tianwang-v19.mp4">点击打开视频</a>。</video></section>`;}
 function render(){
  const panel=root.querySelector('#lh-info-content');let html='';
- if(view==='overview')html=`<h2>景区概览</h2><figure class="lh-cover"><img src="${asset('main')}" alt="龙华寺实景"><figcaption>龙华寺实景 · 用户提供素材</figcaption></figure><dl class="lh-facts"><div><dt>历史积淀</dt><dd>1700余年</dd></div><div><dt>相传始建</dt><dd>三国时期</dd></div><div><dt>文化特色</dt><dd>弥勒道场</dd></div></dl><p class="lh-intro">${esc(overviewLead)}</p><div class="lh-tags" aria-label="文化特色"><span>千年古刹</span><span>伽蓝七堂</span><span>龙华晚钟</span></div>${routeTimeline()}`;
+ if(view==='overview')html=`<h2>景区概览</h2><figure class="lh-cover"><img src="${asset('main')}" alt="龙华寺实景"><figcaption>龙华寺实景 · 用户提供素材</figcaption></figure><dl class="lh-facts"><div><dt>历史积淀</dt><dd>1700余年</dd></div><div><dt>相传始建</dt><dd>三国时期</dd></div><div><dt>文化特色</dt><dd>弥勒道场</dd></div></dl><p class="lh-intro">${esc(overviewLead)}</p><div class="lh-tags" aria-label="文化特色"><span>千年古刹</span><span>伽蓝七堂</span><span>龙华晚钟</span></div>${guideVideo()}`;
  if(view==='building'){
   const s=stops.find(s=>s.id===selected),k=selected==='tianwang'?kingImages[photo]:null;
   const section=narration.find(n=>n.id===s.section),body=selected==='main'?section.text.split('\n\n')[1]:s.summary;
