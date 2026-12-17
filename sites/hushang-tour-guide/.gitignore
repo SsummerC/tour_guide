@@ -2,3 +2,4 @@ dist/server/
 dist/.openai/
 dist/drizzle/
 .local/
+media/
