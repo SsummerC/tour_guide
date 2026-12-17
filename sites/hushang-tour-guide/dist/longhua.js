@@ -54,7 +54,7 @@ function render(){
  }
  panel.innerHTML=html;panel.scrollTop=0;sync();
 }
-function selectBuilding(id){if(id==='gate'){location.hash='longhua/gate';return;}if(id==='tianwang'){location.hash='longhua/tianwang';return;}if(!stops.some(s=>s.id===id))return;if(selected===id){selected=null;view='overview';render();return;}selected=id;photo=0;view='building';render();root.querySelector('#lh-status').textContent=`已选中${stops.find(s=>s.id===id).name}，右侧显示对应考点。`;}
+function selectBuilding(id){if(id==='milet'){location.hash='longhua/milet';return;}if(id==='gate'){location.hash='longhua/gate';return;}if(id==='tianwang'){location.hash='longhua/tianwang';return;}if(!stops.some(s=>s.id===id))return;if(selected===id){selected=null;view='overview';render();return;}selected=id;photo=0;view='building';render();root.querySelector('#lh-status').textContent=`已选中${stops.find(s=>s.id===id).name}，右侧显示对应考点。`;}
 function resetCamera(){const v=root.querySelector('.lh-viewport'),w=root.querySelector('.lh-world');zoom=1;panX=Math.max(0,(w.offsetWidth-v.clientWidth)/2);panY=Math.max(0,(w.offsetHeight-v.clientHeight)/2);applyCamera();}
 function applyCamera(){
  const viewport=root.querySelector('.lh-viewport'),canvas=root.querySelector('.lh-world');
