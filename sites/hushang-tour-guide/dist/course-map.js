@@ -120,6 +120,7 @@ function updateMarkers(){
 function select(id,parentId=null,section=null){
  if(id==='temple'){location.hash='longhua';return;}
  if(id==='longhua-kings'){location.hash='longhua/tianwang';return;}
+ if(id==='longhua-main'){location.hash='longhua/daxiong';return;}
  const s=section==='knowledge'&&!parentId?getEntries(scope).find(p=>p.id===id&&p.type==='knowledge'):findScene(id,scope,parentId);if(!s)return;selected=id;
  const p=regions.find(x=>x.id===(s.parentId||id))||knowledge.find(x=>x.id===(s.parentId||id));
  tab=regions.some(x=>x.id===(s.parentId||id))?'exam':'knowledge';

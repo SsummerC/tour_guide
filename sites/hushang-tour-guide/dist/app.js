@@ -1,3 +1,4 @@
+import {showDaxiong} from './daxiong.js?v=23';
 import {showTower} from './tower.js?v=22';
 import {showMilet} from './milet.js?v=21';
 import {showGate} from './gate.js?v=20';
@@ -70,8 +71,8 @@ function renderUpdates(){
   });
 }
 function route(){
- const updates=location.hash==='#updates',king=location.hash.startsWith('#longhua/tianwang'),gate=location.hash.startsWith('#longhua/gate'),milet=location.hash.startsWith('#longhua/milet'),tower=location.hash.startsWith('#longhua/tower'),longhua=location.hash.startsWith('#longhua')&&!king&&!gate&&!milet&&!tower,course=location.hash==='#map';
- document.querySelector('#home-view').hidden=updates||course||longhua||king||gate||milet||tower;
+ const updates=location.hash==='#updates',king=location.hash.startsWith('#longhua/tianwang'),gate=location.hash.startsWith('#longhua/gate'),milet=location.hash.startsWith('#longhua/milet'),tower=location.hash.startsWith('#longhua/tower'),daxiong=location.hash.startsWith('#longhua/daxiong'),longhua=location.hash.startsWith('#longhua')&&!king&&!gate&&!milet&&!tower&&!daxiong,course=location.hash==='#map';
+ document.querySelector('#home-view').hidden=updates||course||longhua||king||gate||milet||tower||daxiong;
  document.querySelector('#updates-view').hidden=!updates;
  document.querySelector('#course-view').hidden=!course;
  document.querySelector('#longhua-view').hidden=!longhua;
@@ -79,9 +80,10 @@ function route(){
  document.querySelector('#gate-view').hidden=!gate;
  document.querySelector('#milet-view').hidden=!milet;
  document.querySelector('#tower-view').hidden=!tower;
- document.title=`沪上导游 · ${updates?'平台更新中心':tower?'龙华寺 · 龙华塔':milet?'龙华寺 · 弥勒殿':gate?'龙华寺 · 山门':king?'龙华寺 · 天王殿':longhua?'龙华寺 · 自由探索':course?'上海景点地图':'首页'}`;
- document.querySelectorAll('nav a').forEach(a=>{const current=a.getAttribute('href')===(course||longhua||king||gate||milet||tower?'#map':updates?'#updates':'#home');a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
- if(updates)renderUpdates();if(course)showCourseMap();if(longhua)showLonghua();if(king)showTianwang();if(gate)showGate();if(milet)showMilet();if(tower)showTower();
+ document.querySelector('#daxiong-view').hidden=!daxiong;
+ document.title=`沪上导游 · ${updates?'平台更新中心':daxiong?'龙华寺 · 大雄宝殿':tower?'龙华寺 · 龙华塔':milet?'龙华寺 · 弥勒殿':gate?'龙华寺 · 山门':king?'龙华寺 · 天王殿':longhua?'龙华寺 · 自由探索':course?'上海景点地图':'首页'}`;
+ document.querySelectorAll('nav a').forEach(a=>{const current=a.getAttribute('href')===(course||longhua||king||gate||milet||tower||daxiong?'#map':updates?'#updates':'#home');a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ if(updates)renderUpdates();if(course)showCourseMap();if(longhua)showLonghua();if(king)showTianwang();if(gate)showGate();if(milet)showMilet();if(tower)showTower();if(daxiong)showDaxiong();
 }
 async function load(){loadFailed=false;try{const r=await fetch('./data.json',{cache:'no-store'});if(!r.ok)throw Error();const value=await r.json();if(!Array.isArray(value.updates)||!Array.isArray(value.recommendations))throw Error();data=value;}catch{data={updates:[],recommendations:[]};loadFailed=true;}renderAnnouncement();route();}
 window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0});});route();load();
