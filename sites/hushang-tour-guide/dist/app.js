@@ -5,7 +5,7 @@ import {showTower} from './tower.js?v=22';
 import {showMilet} from './milet.js?v=21';
 import {showGate} from './gate.js?v=20';
 import {showTianwang} from './tianwang.js?v=14';
-import {showLonghua} from './longhua.js?v=25';
+import {showLonghua} from './longhua.js?v=26';
 import {openAccount} from './account.js?v=7';
 import {categories,publicUpdates,latestAnnouncement} from './domain.js';
 import {showCourseMap} from './course-map.js?v=24';
