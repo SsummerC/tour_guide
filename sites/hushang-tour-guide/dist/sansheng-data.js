@@ -29,14 +29,11 @@ export const sanshengLessons=[
   {title:'身份',icon:'name',text:'西方三圣之一，阿弥陀佛的胁侍菩萨。'},
   {title:'文化寓意',icon:'symbol',text:'大慈大悲，救苦救难，拯救众生的苦难。'},
   {title:'佛教道场',icon:'location',text:'浙江普陀山。'},
-  {title:'形象识别线索',icon:'form',text:'原有讲解稿以手持净瓶杨柳、天冠上有一尊阿弥陀佛像为识别线索；具体造像细节以现场为准。',fullWidth:true},
-  {title:'身世与形象演变 · 待核实',icon:'book',text:guanyinAccount,fullWidth:true}
  ]},
  {id:'dashizhi',title:'大势至菩萨',category:'正面左侧',summary:'大势至菩萨为西方三圣之一，是阿弥陀佛的胁侍菩萨，在中国的道场位于江苏南通狼山。',cards:[
   {title:'供奉位置',icon:'location',text:'三圣殿正面左侧（观者视角），即阿弥陀佛自身的右侧。'},
   {title:'身份',icon:'name',text:'西方三圣之一，阿弥陀佛的胁侍菩萨。'},
   {title:'佛教道场',icon:'location',text:'江苏南通狼山。'},
-  {title:'形象识别线索',icon:'form',text:'原有讲解稿以手持长柄莲花、天冠上有净瓶为识别线索；具体造像细节以现场为准。'},
   {title:'狼山传说',icon:'book',text:langshanLegend,fullWidth:true}
  ]}
 ].map(lesson=>({...lesson,image:`./assets/sansheng/${lesson.id}.png`,imageSize:[836,674]}));
