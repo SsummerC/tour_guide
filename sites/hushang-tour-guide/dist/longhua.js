@@ -1,3 +1,4 @@
+import {libraryRoute} from './cangjinglou-data.js?v=29';
 import {bellDrumRoutes} from './zhonggulou-data.js?v=28';
 import {zoomAt,clampPan} from './map-camera.js?v=16';
 import {narration,stops,kingImages} from './longhua-data.js?v=8';
@@ -55,7 +56,7 @@ function render(){
  }
  panel.innerHTML=html;panel.scrollTop=0;sync();
 }
-function selectBuilding(id){if(Object.hasOwn(bellDrumRoutes,id)){location.hash=bellDrumRoutes[id];return;}const destination=extraMapStops.find(s=>s.id===id);if(destination){location.hash=destination.href;return;}if(id==='three'){location.hash='longhua/sansheng';return;}if(id==='main'){location.hash='longhua/daxiong';return;}if(id==='tower'){location.hash='longhua/tower';return;}if(id==='milet'){location.hash='longhua/milet';return;}if(id==='gate'){location.hash='longhua/gate';return;}if(id==='tianwang'){location.hash='longhua/tianwang';return;}if(!stops.some(s=>s.id===id))return;if(selected===id){selected=null;view='overview';render();return;}selected=id;photo=0;view='building';render();root.querySelector('#lh-status').textContent=`已选中${stops.find(s=>s.id===id).name}，右侧显示对应考点。`;}
+function selectBuilding(id){if(id==='library'){location.hash=libraryRoute;return;}if(Object.hasOwn(bellDrumRoutes,id)){location.hash=bellDrumRoutes[id];return;}const destination=extraMapStops.find(s=>s.id===id);if(destination){location.hash=destination.href;return;}if(id==='three'){location.hash='longhua/sansheng';return;}if(id==='main'){location.hash='longhua/daxiong';return;}if(id==='tower'){location.hash='longhua/tower';return;}if(id==='milet'){location.hash='longhua/milet';return;}if(id==='gate'){location.hash='longhua/gate';return;}if(id==='tianwang'){location.hash='longhua/tianwang';return;}if(!stops.some(s=>s.id===id))return;if(selected===id){selected=null;view='overview';render();return;}selected=id;photo=0;view='building';render();root.querySelector('#lh-status').textContent=`已选中${stops.find(s=>s.id===id).name}，右侧显示对应考点。`;}
 function resetCamera(){const v=root.querySelector('.lh-viewport'),w=root.querySelector('.lh-world');zoom=1;panX=Math.max(0,(w.offsetWidth-v.clientWidth)/2);panY=Math.max(0,(w.offsetHeight-v.clientHeight)/2);applyCamera();}
 function applyCamera(){
  const viewport=root.querySelector('.lh-viewport'),canvas=root.querySelector('.lh-world');
