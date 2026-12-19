@@ -1,7 +1,7 @@
 import {zoomAt,clampPan} from './map-camera.js?v=16';
 import {narration,stops,kingImages} from './longhua-data.js?v=8';
 import {overview} from './longhua-overview.js?v=9';
-import {mapPolygons,overviewLead,extraMapStops} from './longhua-ui-data.js?v=26';
+import {mapPolygons,overviewLead,extraMapStops} from './longhua-ui-data.js?v=27';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=n=>`./assets/longhua-course/${n}.webp`;
 let root,dialog,view='overview',selected=null,photo=0,zoom=1,panX=0,panY=0,lastRoute=null,ignoreClickUntil=0;

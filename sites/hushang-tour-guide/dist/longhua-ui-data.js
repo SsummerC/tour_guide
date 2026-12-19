@@ -9,6 +9,7 @@ export const overviewLead='龙华寺相传始建于三国，距今已有1700余�
 
 // Percentage polygons traced on the user-confirmed 1478 x 1064 expanded map.
 export const mapPolygons={
+ luohantang:'23.3,35 26,32 27.5,31 36.5,31 38,34 40,34.5 39,37 38.5,44.5 24.5,44.5 24.5,37',
  guanyintang:'25.5,20 28,17 29.5,16 38,16 39.5,19 41,19.5 40,22 40,29.5 28,29.5 27,22',
  library:'46,2 67,2 69,17 47,17',
  three:'46,18 68,18 70,30 46,30',
@@ -21,4 +22,4 @@ export const mapPolygons={
  tower:'25,61 31,61 32,86 24,86'
 };
 // Additional clickable building on the confirmed map, linked to its existing lesson.
-export const extraMapStops=[{id:'guanyintang',name:'观音殿',href:'#longhua/guanyintang'}];
+export const extraMapStops=[{id:'guanyintang',name:'观音殿',href:'#longhua/guanyintang'},{id:'luohantang',name:'罗汉堂',href:'#longhua/luohantang'}];

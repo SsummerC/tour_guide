@@ -1,3 +1,4 @@
+import {showLuohantang} from './luohantang.js?v=27';
 import {showGuanyintang} from './guanyintang.js?v=25';
 import {showSansheng} from './sansheng.js?v=24';
 import {showDaxiong} from './daxiong.js?v=23';
@@ -5,7 +6,7 @@ import {showTower} from './tower.js?v=22';
 import {showMilet} from './milet.js?v=21';
 import {showGate} from './gate.js?v=20';
 import {showTianwang} from './tianwang.js?v=14';
-import {showLonghua} from './longhua.js?v=26';
+import {showLonghua} from './longhua.js?v=27';
 import {openAccount} from './account.js?v=7';
 import {categories,publicUpdates,latestAnnouncement} from './domain.js';
 import {showCourseMap} from './course-map.js?v=24';
@@ -73,8 +74,8 @@ function renderUpdates(){
   });
 }
 function route(){
- const updates=location.hash==='#updates',king=location.hash.startsWith('#longhua/tianwang'),gate=location.hash.startsWith('#longhua/gate'),milet=location.hash.startsWith('#longhua/milet'),tower=location.hash.startsWith('#longhua/tower'),guanyintang=location.hash.startsWith('#longhua/guanyintang'),sansheng=location.hash.startsWith('#longhua/sansheng'),daxiong=location.hash.startsWith('#longhua/daxiong'),longhua=location.hash.startsWith('#longhua')&&!king&&!gate&&!milet&&!tower&&!daxiong&&!sansheng&&!guanyintang,course=location.hash==='#map';
- document.querySelector('#home-view').hidden=updates||course||longhua||king||gate||milet||tower||daxiong||sansheng||guanyintang;
+ const updates=location.hash==='#updates',king=location.hash.startsWith('#longhua/tianwang'),gate=location.hash.startsWith('#longhua/gate'),milet=location.hash.startsWith('#longhua/milet'),tower=location.hash.startsWith('#longhua/tower'),luohantang=location.hash.startsWith('#longhua/luohantang'),guanyintang=location.hash.startsWith('#longhua/guanyintang'),sansheng=location.hash.startsWith('#longhua/sansheng'),daxiong=location.hash.startsWith('#longhua/daxiong'),longhua=location.hash.startsWith('#longhua')&&!king&&!gate&&!milet&&!tower&&!daxiong&&!sansheng&&!guanyintang&&!luohantang,course=location.hash==='#map';
+ document.querySelector('#home-view').hidden=updates||course||longhua||king||gate||milet||tower||daxiong||sansheng||guanyintang||luohantang;
  document.querySelector('#updates-view').hidden=!updates;
  document.querySelector('#course-view').hidden=!course;
  document.querySelector('#longhua-view').hidden=!longhua;
@@ -85,9 +86,10 @@ function route(){
  document.querySelector('#daxiong-view').hidden=!daxiong;
  document.querySelector('#sansheng-view').hidden=!sansheng;
  document.querySelector('#guanyintang-view').hidden=!guanyintang;
- document.title=`沪上导游 · ${updates?'平台更新中心':guanyintang?'龙华寺 · 观音堂':sansheng?'龙华寺 · 三圣殿':daxiong?'龙华寺 · 大雄宝殿':tower?'龙华寺 · 龙华塔':milet?'龙华寺 · 弥勒殿':gate?'龙华寺 · 山门':king?'龙华寺 · 天王殿':longhua?'龙华寺 · 自由探索':course?'上海景点地图':'首页'}`;
- document.querySelectorAll('nav a').forEach(a=>{const current=a.getAttribute('href')===(course||longhua||king||gate||milet||tower||daxiong||sansheng||guanyintang?'#map':updates?'#updates':'#home');a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
- if(updates)renderUpdates();if(course)showCourseMap();if(longhua)showLonghua();if(king)showTianwang();if(gate)showGate();if(milet)showMilet();if(tower)showTower();if(daxiong)showDaxiong();if(sansheng)showSansheng();if(guanyintang)showGuanyintang();
+ document.querySelector('#luohantang-view').hidden=!luohantang;
+ document.title=`沪上导游 · ${updates?'平台更新中心':luohantang?'龙华寺 · 罗汉堂':guanyintang?'龙华寺 · 观音堂':sansheng?'龙华寺 · 三圣殿':daxiong?'龙华寺 · 大雄宝殿':tower?'龙华寺 · 龙华塔':milet?'龙华寺 · 弥勒殿':gate?'龙华寺 · 山门':king?'龙华寺 · 天王殿':longhua?'龙华寺 · 自由探索':course?'上海景点地图':'首页'}`;
+ document.querySelectorAll('nav a').forEach(a=>{const current=a.getAttribute('href')===(course||longhua||king||gate||milet||tower||daxiong||sansheng||guanyintang||luohantang?'#map':updates?'#updates':'#home');a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ if(updates)renderUpdates();if(course)showCourseMap();if(longhua)showLonghua();if(king)showTianwang();if(gate)showGate();if(milet)showMilet();if(tower)showTower();if(daxiong)showDaxiong();if(sansheng)showSansheng();if(guanyintang)showGuanyintang();if(luohantang)showLuohantang();
 }
 async function load(){loadFailed=false;try{const r=await fetch('./data.json',{cache:'no-store'});if(!r.ok)throw Error();const value=await r.json();if(!Array.isArray(value.updates)||!Array.isArray(value.recommendations))throw Error();data=value;}catch{data={updates:[],recommendations:[]};loadFailed=true;}renderAnnouncement();route();}
 window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0});});route();load();
