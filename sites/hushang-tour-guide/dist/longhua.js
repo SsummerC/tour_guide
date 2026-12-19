@@ -46,7 +46,7 @@ export function showLonghua(){
 function guideVideo(){return `<section class="lh-guide-video" aria-label="天王殿沉浸式导览视频"><h3>天王殿沉浸式导览</h3><video controls playsinline preload="metadata" poster="${asset('kings')}" aria-label="龙华寺·天王殿沉浸式导览"><source src="./media/longhua-tianwang-v19.mp4" type="video/mp4">您的浏览器不支持视频播放，<a href="./media/longhua-tianwang-v19.mp4">点击打开视频</a>。</video></section>`;}
 function render(){
  const panel=root.querySelector('#lh-info-content');let html='';
- if(view==='overview')html=`<h2>景区概览</h2><figure class="lh-cover"><img src="${asset('main')}" alt="龙华寺实景"><figcaption>龙华寺实景 · 用户提供素材</figcaption></figure><dl class="lh-facts"><div><dt>历史积淀</dt><dd>1700余年</dd></div><div><dt>相传始建</dt><dd>三国时期</dd></div><div><dt>文化特色</dt><dd>弥勒道场</dd></div></dl><p class="lh-intro">${esc(overviewLead)}</p><div class="lh-tags" aria-label="文化特色"><span>千年古刹</span><span>伽蓝七堂</span><span>龙华晚钟</span></div>${guideVideo()}`;
+ if(view==='overview')html=`<h2>景区概览</h2><figure class="lh-cover"><img src="${asset('main')}" alt="龙华寺实景"><figcaption>龙华寺实景 · 用户提供素材</figcaption></figure><dl class="lh-facts"><div><dt>历史积淀</dt><dd>1700余年</dd></div><div><dt>相传始建</dt><dd>三国时期</dd></div><div><dt>文化特色</dt><dd>弥勒道场</dd></div></dl><p class="lh-intro">${esc(overviewLead)}</p><div class="lh-tags" aria-label="文化特色"><span>千年古刹</span><span>伽蓝七堂</span><span>龙华晚钟</span></div><p><a class="lh-back" href="#longhua/guanyintang">观音堂 · 千手千眼观音</a></p>${guideVideo()}`;
  if(view==='building'){
   const s=stops.find(s=>s.id===selected),k=selected==='tianwang'?kingImages[photo]:null;
   const section=narration.find(n=>n.id===s.section),body=selected==='main'?section.text.split('\n\n')[1]:s.summary;
