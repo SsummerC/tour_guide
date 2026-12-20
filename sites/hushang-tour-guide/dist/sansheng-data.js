@@ -34,7 +34,7 @@ export const sanshengLessons=[
   {title:'供奉位置',icon:'location',text:'三圣殿正面左侧（观者视角），即阿弥陀佛自身的右侧。'},
   {title:'身份',icon:'name',text:'西方三圣之一，阿弥陀佛的胁侍菩萨。'},
   {title:'佛教道场',icon:'location',text:'江苏南通狼山。'},
-  {title:'狼山传说',icon:'book',text:langshanLegend,fullWidth:true}
+  {title:'狼山传说',icon:'book',text:langshanLegend}
  ]}
 ].map(lesson=>({...lesson,image:`./assets/sansheng/${lesson.id}.png`,imageSize:[836,674]}));
 export const sanshengLessonById=id=>sanshengLessons.find(x=>x.id===id)||sanshengLessons[0];
