@@ -20,9 +20,7 @@ export const daxiongLessons=[
   {title:'背面观音',icon:'name',text:'佛祖背后为五十三参童子拜观音，正中供奉水月观音，又称自在观音。'},
   {title:'三身佛',icon:'book',text:threeBodies},
   {title:'莲花地砖（民间说法）',icon:'symbol',text:'通向大殿的路上布满莲花地砖。“脚踩莲花往前走，日子越过越富有”是一句民间吉祥祝愿。'},
-  {title:'寺院背景与寺名',icon:'book',text:'龙华寺位于上海徐汇区龙华镇，是上海地区历史最久、规模最大的古刹。相传三国时孙权为孝敬母亲而建，寺院采用宋代伽蓝七堂式布局。寺名源于弥勒菩萨在龙华树下成佛的典故。'},
-  {title:'供桌陈设',icon:'name',text:'佛前供桌放置陆龟牌，每天晨钟暮鼓，为国家和人民祈祷。'},
-  {title:'方位提示 · 待核实',icon:'location',text:orientation,fullWidth:true}
+  {title:'供桌陈设',icon:'name',text:'佛前供桌放置陆龟牌，每天晨钟暮鼓，为国家和人民祈祷。'}
  ],example:daxiongReference},
  {id:'vairocana',title:'毗卢遮那佛',category:'正中主佛',summary:'大雄宝殿正中供奉毗卢遮那佛，头戴毗卢帽、手作毗卢印，是佛祖的法身像。',cards:[
   {title:'供奉位置',icon:'location',text:'大雄宝殿正中央。'},
@@ -34,15 +32,13 @@ export const daxiongLessons=[
   {title:'供奉位置',icon:'location',text:'正面左侧（观者视角）。'},
   {title:'坐骑',icon:'form',text:'白象。现有知识库称“六牙白象”。'},
   {title:'核心寓意',icon:'symbol',text:'行愿王，代表行愿。讲解中可用向菩萨诉说烦恼与愿望，介绍相关祈愿文化。'},
-  {title:'识别要点',icon:'name',text:'金身坐像与白象相结合。'},
-  {title:'方位与法器 · 待核实',icon:'book',text:orientation+' 旧稿另称手持如意，本次参考图未清晰呈现，待核实。',fullWidth:true}
+  {title:'识别要点',icon:'name',text:'金身坐像与白象相结合。'}
  ],example:'大家看，按我们正面观看的视角，左侧坐在白象上的就是普贤菩萨。普贤菩萨又称行愿王，代表行愿。按照讲解中的祈愿说法，大大小小的烦恼和愿望，都可以和普贤菩萨说。'},
  {id:'manjushri',title:'文殊菩萨',category:'正面右侧',summary:'文殊菩萨位于大雄宝殿正面右侧，坐在青狮上，是智慧的化身。',cards:[
   {title:'供奉位置',icon:'location',text:'正面右侧（观者视角）。'},
   {title:'坐骑',icon:'form',text:'青狮。'},
   {title:'核心寓意',icon:'symbol',text:'智慧的化身。众多学子喜欢拜文殊，寄托求学与智慧的愿望。'},
-  {title:'识别要点',icon:'name',text:'金身坐像与青狮相结合。'},
-  {title:'方位与法器 · 待核实',icon:'book',text:orientation+' 旧稿另称手持宝剑，本次参考图未清晰呈现，待核实。',fullWidth:true}
+  {title:'识别要点',icon:'name',text:'金身坐像与青狮相结合。'}
  ],example:'大家看，按我们正面观看的视角，右侧坐在青狮上的就是文殊菩萨。文殊菩萨是智慧的化身，所以众多学子都喜欢拜文殊，寄托求学的美好愿望。记住青狮与智慧这两个要点，就容易认出文殊菩萨了。'},
  {id:'guanyin',title:'自在观音（背面）',category:'背面造像',summary:'佛祖背后是五十三参童子拜观音造像，正中供奉水月观音，又称自在观音。',cards:[
   {title:'供奉位置',icon:'location',text:'大雄宝殿主佛背面。'},
