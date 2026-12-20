@@ -15,7 +15,7 @@ const image=id=>`./assets/milet/${id}.webp`;
 export const miletLessons=[
  {id:'overview',title:'弥勒殿全景',category:'第一进殿堂',image:image('overview'),imageSize:[840,686],
  summary:'弥勒殿位于山门之后、天王殿之前，正面供奉金身弥勒，背面为笑口弥勒，两尊弥勒背对背设置，共同构成这一进殿堂最鲜明的识别特征。',
- cards:[{title:'位置与序列',icon:'location',text:'山门之后、天王殿之前，是进入龙华寺后最先接触的独立殿堂。'},{title:'正面形象',icon:'form',text:'正面供奉金身弥勒，端坐龛内，金身庄严，法相圆满。'},{title:'背面形象',icon:'form',text:'背面供奉笑口弥勒，笑容开朗、体态圆润，象征欢喜慈和。'},{title:'空间关系',icon:'symbol',text:'两尊弥勒背对背设置，形成前后相应、相互呼应的空间布局。\n'+stops.find(s=>s.id==='milet').summary}],
+ cards:[{title:'位置与序列',icon:'location',text:'山门之后、天王殿之前，是进入龙华寺后最先接触的独立殿堂。'},{title:'正面形象',icon:'form',text:'正面供奉金身弥勒，端坐龛内，金身庄严，法相圆满。'},{title:'背面形象',icon:'form',text:'背面供奉笑口弥勒，笑容开朗、体态圆润，象征欢喜慈和。'},{title:'空间关系',icon:'symbol',text:'两尊弥勒背对背设置，形成前后相应、相互呼应的空间布局。'}],
  example:miletReference},
  {id:'golden',title:'金身弥勒',category:'弥勒殿 · 正面',image:image('golden'),imageSize:[643,684],
  summary:'弥勒殿正面供奉的是金身弥勒，金身庄严，端坐龛内，是弥勒殿的主尊。',
