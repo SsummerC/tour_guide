@@ -18,13 +18,12 @@ export const cangjinglouLesson={
  summary:'藏经楼珍藏龙华三宝：鎏金毗卢遮那佛、龙藏和金印。',
  cards:[
   {title:'建筑特色',icon:'location',text:'硬山式建筑，屋顶山墙呈曲线形，融合中国传统建筑与现代海派风格。'},
-  {title:'第一宝 · 鎏金毗卢遮那佛',icon:'name',text:'供奉于二层千佛阁正中，坐北朝南，高约2米。'},
   {title:'造像特征',icon:'form',text:'头戴千叶冠，双腿结跏趺坐，双手结说法印，神态庄严慈祥，嘴角微微含笑。'},
+  {title:'第一宝 · 鎏金毗卢遮那佛',icon:'name',text:'供奉于二层千佛阁正中，坐北朝南，高约2米。'},
   {title:'第二宝 · 龙藏',icon:'book',text:'龙藏是皇帝御批雕刻印制的大藏经。乾隆版大藏经成书于1738年，当时仅印制100部，珍藏于千佛阁东西两侧的书柜。'},
   {title:'第三宝 · 金印',icon:'name',text:'明代万历二十六年皇帝钦赐，四周饰龙纹，中间刻“钦赐承恩堂龙华讲寺之宝印”篆字。'},
   {title:'金印的含义',icon:'symbol',text:'这里的“金印”指皇帝御赐宝印，并不特指黄金制成的印章。'},
-  {title:'其他藏经版本',icon:'book',text:'《续藏经》《碛砂藏》《大正藏》《频伽藏》等不同版本的大藏经，以及唐代写经、五代刻经、宋代刻经和明代梵夹本佛经。',fullWidth:true},
-  {title:'历史与文化价值',icon:'symbol',text:'龙华三宝见证龙华寺悠久历史，承载深厚佛教文化，是龙华寺珍贵的文化遗产。'}
+  {title:'其他藏经版本',icon:'book',text:'《续藏经》《碛砂藏》《大正藏》《频伽藏》等不同版本的大藏经，以及唐代写经、五代刻经、宋代刻经和明代梵夹本佛经。',fullWidth:true}
  ],example:cangjinglouReference
 };
 export const cangjinglouViews=[{id:'overview',label:'藏经楼全景',href:'#longhua/cangjinglou'}];
