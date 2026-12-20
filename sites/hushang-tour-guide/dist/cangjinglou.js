@@ -1,4 +1,4 @@
-import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=14';
+import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=34';
 import {cangjinglouLesson,cangjinglouViews} from './cangjinglou-data.js?v=29';
 let root,dialog,current;
 export function showCangjinglou(){

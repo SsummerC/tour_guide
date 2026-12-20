@@ -1,3 +1,11 @@
+export const towerReference=`大家好，我是导游小张，现在我们来到了上海第一古刹——龙华寺。龙华寺位于徐汇区龙华镇，是上海地区历史最久、规模最大的古刹。相传是三国时吴国孙权为孝敬母亲而建造。
+
+龙华寺是标准的宋代伽蓝七堂式的寺院。龙华寺的名称来源于佛经中弥勒菩萨在龙华树下成佛的典故。
+
+龙华寺的标志性建筑龙华塔，位于龙华寺外，又名报恩塔。塔高40多米，七级宝塔，八面玲珑，檐角高翘，清秀挺拔；檐角挂有风铃，微风掠过，铃声悦耳，提神醒脑，晃动的铃铛又把宝塔衬托得动感十足；每一层都有雕饰精美的栏杆，可凭栏远眺，欣赏美景。塔刹是贴金的宝葫芦，寓意驱凶避恶、招财进宝、人丁兴旺，在阳光的照耀下，熠熠生辉。
+
+挂铃的作用是，因为塔上有众多的屋檐翘角，很容易让鸟飞上去筑窝，装上铃铛之后，风吹来的时候，铃铛会发出声音，动物们会害怕，不敢在此筑窝。所以，凡是古代有塔楼的地方，大多都是装铃的。
+古时建塔是有含义的，存放得道高僧的舍利子的叫舍利塔，存放经书的叫经塔，还有为了给自己积德的叫功德塔。那龙华寺的这座塔就是属于藏经塔。`;
 import {stops} from './longhua-data.js?v=8';
 // Facts transcribed from the five supplied references; the earlier narration is retained.
 const image=id=>`./assets/tower/${id}.webp`;
@@ -6,7 +14,7 @@ export const towerLessons=[
  {id:'overview',title:'龙华塔全景',category:'沪上宝塔之冠',image:image('overview'),imageSize,
  summary:'俗话说“先有龙华塔，后有龙华寺”。龙华塔由北宋初年吴越王钱俶重建，高40.64米，七级八面，是砖身木檐的楼阁式塔，被誉为“沪上宝塔之冠”。',
  cards:[{title:'历史沿革',icon:'book',text:'北宋初年吴越王钱俶重建，为安放释迦牟尼佛真身舍利而建。'},{title:'建筑形制',icon:'name',text:'高40.64米，七级八面，砖身木檐，飞檐翘角。'},{title:'塔刹构造',icon:'tool',text:'刹座、刹身、刹顶；七环相轮，金色葫芦，铁杆与铁索固定。'},{title:'文化寓意',icon:'symbol',text:'七相轮代表七级浮屠，象征七宝庄严；地宫位于塔基下。'}],
- example:stops.find(s=>s.id==='tower').summary},
+ example:towerReference},
  {id:'finial',title:'塔刹',category:'塔顶构件',image:image('finial'),imageSize,
  summary:'塔刹位于龙华塔的顶端，由刹座、刹身和刹顶组成，顶部为金色葫芦，并以铁杆和铁索固定。',
  cards:[{title:'组成结构',icon:'name',text:'刹座、刹身、刹顶。'},{title:'刹身特征',icon:'book',text:'设有七环铁圈，称为相轮。'},{title:'刹顶特征',icon:'symbol',text:'金色葫芦。'},{title:'固定方式',icon:'tool',text:'铁杆与铁索固定。'}],

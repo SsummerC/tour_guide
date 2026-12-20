@@ -1,4 +1,4 @@
-import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=14';
+import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=34';
 import {daxiongLessonById,daxiongViews,daxiongHotspots} from './daxiong-data.js?v=23';
 let root,dialog,current;
 export function showDaxiong(){

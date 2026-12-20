@@ -1,3 +1,4 @@
+import {generatedCourseForCatalog,courseHref} from './generated-course-router.js?v=34';
 import {getCatalog,getEntries,getMapPoints,profiles,searchScenes,findScene,syllabusUrl} from './scene-data.js?v=6';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 0 1 14 0Z"/><circle cx="12" cy="9" r="2"/></svg>';
@@ -53,6 +54,7 @@ function build(root){
  document.querySelector('#scene-open').onclick=()=>{
   const s=findScene(selected,scope);if(!s)return;
   if((s.parentId||s.id)==='longhua'){location.hash='longhua';return;}
+  const generated=generatedCourseForCatalog(s.parentId||s.id);if(generated){location.hash=courseHref(generated);return;}
   const parent=regions.find(x=>x.id===(s.parentId||s.id));
   if(parent){expanded.add(parent.id);tab='exam';renderList();const button=document.querySelector(`#scene-list [data-scene="${parent.children[0].id}"]`);button?.scrollIntoView({block:'nearest',behavior:reduced()?'instant':'smooth'});document.querySelector('#scene-status').textContent='已展开景区考点目录。景区讲解课程将在后续开放。';}
  };
@@ -131,7 +133,7 @@ function select(id,parentId=null,section=null){
  if(position&&map)map.flyTo(position,s.type==='child'&&s.latlng?16:s.type==='region'?14:14,{animate:!reduced(),duration:.7});
  document.querySelector('.scene-selection').hidden=false;
  document.querySelector('#scene-selection-copy').innerHTML=`<strong>${esc(s.name)}</strong><p>${esc(s.type==='child'?[s.parentName,s.context].filter(Boolean).join(' · '):(s.summary||'考试景点目录'))}</p>${s.aliases?.length?`<p>亦称：${esc(s.aliases.join('、'))}</p>`:''}<p>${esc(s.precision||'知识主题，无单一地理位置')}${s.locationNote?` · ${esc(s.locationNote)}`:''}</p>${s.source?`<a href="${esc(s.source)}" target="_blank" rel="noopener">查看位置来源 ↗</a>`:''}`;
- const button=document.querySelector('#scene-open');button.disabled=!regions.some(x=>x.id===(s.parentId||id));button.textContent=(s.parentId||id)==='longhua'?'进入龙华寺学习':'查看景区考点';
+ const button=document.querySelector('#scene-open');button.disabled=!regions.some(x=>x.id===(s.parentId||id));const generated=generatedCourseForCatalog(s.parentId||id);button.textContent=(s.parentId||id)==='longhua'?'进入龙华寺学习':generated?'进入'+generated.name+'学习':'查看景区考点';
  document.querySelector('#scene-status').textContent=!s.latlng?'该知识主题没有单一地理位置，目录保留其考查范围。':'已定位。当前开放地图与考点目录，景区课程将在后续开放。';
  updateMarkers();
  const row=document.querySelector(`#scene-list [data-scene="${id}"]`);if(row)row.scrollIntoView({block:'nearest',behavior:'instant'});

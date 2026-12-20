@@ -1,4 +1,4 @@
-import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=14';
+import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=34';
 import {guanyintangLesson,guanyintangViews} from './guanyintang-data.js?v=25';
 let root,dialog,current;
 export function showGuanyintang(){

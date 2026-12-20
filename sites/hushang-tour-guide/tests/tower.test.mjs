@@ -1,17 +1,19 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {towerLessons,towerLessonById,towerViews,towerHotspots} from '../dist/tower-data.js';
+import {towerLessons,towerLessonById,towerViews,towerHotspots,towerReference} from '../dist/tower-data.js';
 import {stops} from '../dist/longhua-data.js';
 import {renderKnowledge,escapeHtml} from '../dist/knowledge-template.js';
 
 test('tower pages retain original narration and all supplied reference facts',async()=>{
  assert.equal(new Set(towerLessons.map(x=>x.id)).size,5);
- assert.equal(towerLessons[0].example,stops.find(s=>s.id==='tower').summary);
+ assert.equal(towerLessons[0].example,towerReference);
+ assert.ok(towerReference.includes('挂铃的作用'));
  for(const lesson of towerLessons){
   const html=renderKnowledge(lesson);
   for(const card of lesson.cards)assert.ok(html.includes(escapeHtml(card.text)));
-  assert.ok(html.includes(escapeHtml(lesson.example)));
+  assert.equal(html.includes('class="kl-example"'),lesson.id==='overview');
+  if(lesson.id==='overview')assert.ok(html.includes(escapeHtml(lesson.example)));
   const bytes=await readFile(new URL('../dist/'+lesson.image,import.meta.url));
   assert.equal(bytes.toString('ascii',8,12),'WEBP');
  }

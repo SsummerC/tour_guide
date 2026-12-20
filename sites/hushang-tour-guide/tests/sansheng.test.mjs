@@ -26,7 +26,9 @@ test('full six-paragraph narration, earlier hall knowledge and source qualificat
  assert.equal(sanshengReference.split('\n\n').length,6);
  for(const fact of ['导游小张','孙权','伽蓝七堂','无量光佛','金莲台座','32化身','12大难','南朝','浙江普陀山','江苏南通狼山','豺狼'])assert.ok(sanshengReference.includes(fact));
  const facts=sanshengLessons[0].cards.map(c=>c.text).join('');
- for(const fact of ['莲风远被','清凉地','大慈悲父','圆瑛','明旸','照诚','站立','待核实','传说'])assert.ok(facts.includes(fact));
- assert.ok(sanshengLessonById('guanyin').cards.some(c=>c.title.includes('待核实')));
- assert.ok(sanshengLessonById('dashizhi').example.includes('传说'));
+ for(const fact of ['莲风远被','清凉地','大慈悲父','圆瑛','明旸','照诚','站立'])assert.ok(facts.includes(fact));
+ assert.ok(sanshengLessonById('guanyin').cards.some(c=>c.text.includes('浙江普陀山')));
+ assert.ok(!sanshengLessonById('guanyin').example);
+ assert.ok(sanshengLessonById('dashizhi').cards.some(c=>c.text.includes('传说')));
+ assert.ok(!sanshengLessonById('dashizhi').example);
 });

@@ -1,4 +1,4 @@
-import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=14';
+import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=34';
 import {towerLessonById,towerViews,towerHotspots} from './tower-data.js?v=22';
 let root,dialog,current;
 export function showTower(){

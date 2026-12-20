@@ -1,4 +1,4 @@
-import {renderKnowledgePage} from './knowledge-template.js?v=14';
+import {renderKnowledgePage} from './knowledge-template.js?v=34';
 import {toKnowledgeLesson,hallViews} from './tianwang-adapter.js?v=14';
 import {figures,figureById,hallReference,hallFramework} from './tianwang-data.js?v=12';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

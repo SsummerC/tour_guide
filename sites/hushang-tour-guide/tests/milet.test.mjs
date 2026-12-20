@@ -11,7 +11,8 @@ test('Milet lessons retain earlier knowledge alongside all reference facts',asyn
  for(const lesson of miletLessons){
   const html=renderKnowledge(lesson);
   for(const card of lesson.cards)assert.ok(html.includes(escapeHtml(card.text)));
-  assert.ok(html.includes(escapeHtml(lesson.example)));
+  assert.equal(html.includes('class="kl-example"'),lesson.id==='overview');
+  if(lesson.id==='overview')assert.ok(html.includes(escapeHtml(lesson.example)));
   const bytes=await readFile(new URL('../dist/'+lesson.image,import.meta.url));
   assert.equal(bytes.toString('ascii',8,12),'WEBP');
  }

@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir,readdir,cp} from 'node:fs/promises';
 import path from 'node:path';
 import {getMapPoints} from '../dist/scene-data.js';
 const assets={};
-async function walk(dir){for(const f of await readdir(dir,{withFileTypes:true})){if(f.name==='server'||f.name==='.openai'||f.name==='drizzle')continue;const p=path.join(dir,f.name);if(f.isDirectory())await walk(p);else{const ext=path.extname(p).slice(1),type=({html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',png:'image/png',webp:'image/webp'})[ext]||'application/octet-stream';assets['/'+path.relative('dist',p).replaceAll('\\','/')]=[type,(await readFile(p)).toString('base64')];}}}
+async function walk(dir){for(const f of await readdir(dir,{withFileTypes:true})){if(f.name==='server'||f.name==='.openai'||f.name==='drizzle')continue;const p=path.join(dir,f.name);if(f.isDirectory())await walk(p);else{const ext=path.extname(p).slice(1),type=({html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg'})[ext]||'application/octet-stream';assets['/'+path.relative('dist',p).replaceAll('\\','/')]=[type,(await readFile(p)).toString('base64')];}}}
 await walk('dist');await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});
 const api=(await readFile('worker/api.js','utf8')).replaceAll('export async function','async function');
 const media=(await readFile('worker/media.js','utf8')).replaceAll('export async function','async function');

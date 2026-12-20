@@ -1,4 +1,4 @@
-import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=14';
+import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=34';
 import {sanshengLessonById,sanshengViews,sanshengHotspots} from './sansheng-data.js?v=24';
 let root,dialog,current;
 export function showSansheng(){

@@ -1,4 +1,4 @@
-import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=14';
+import {renderKnowledgePage,escapeHtml as esc} from './knowledge-template.js?v=34';
 import {luohantangLesson,luohantangViews} from './luohantang-data.js?v=27';
 let root,dialog,current;
 export function showLuohantang(){

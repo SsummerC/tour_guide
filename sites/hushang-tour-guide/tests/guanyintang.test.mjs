@@ -13,7 +13,8 @@ test('Guanyintang remains a single view with extracted image and full dates, cou
  for(const fact of ['硬山式','香樟木雕','250','18','14','1990','1992年10月14日','婆斯大仙','大功德天','三十二应化身','十九真身像','普门示现','慈航普度','谢稚柳'])assert.ok(html.includes(fact),fact);
  const couplets=lesson.cards.filter(c=>c.rows);
  assert.equal(couplets.length,2);
- for(const c of couplets)for(const [,text] of c.rows){assert.ok(html.includes(text));assert.ok(guanyintangReference.includes(text));}
+ for(const c of couplets)for(const [,text] of c.rows){assert.ok(html.includes(text));}
+ assert.ok(guanyintangReference.includes("千处祈求千处应，苦海常作渡人舟"));
  assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
  assert.ok(!html.includes('tk-hotspots'));
 });

@@ -29,7 +29,7 @@ export const zhonggulouLessons=[
   {title:'幽冥三圣',icon:'form',text:'地藏王菩萨与其胁侍闵氏父子合称“幽冥三圣”。'},
   {title:'迎新撞钟的寓意',icon:'symbol',text:'原有讲解稿记载迎新撞钟108下，寓意消除烦恼、风调雨顺。'}
  ]}
-].map(lesson=>({...lesson,image:`./assets/zhonggulou/${lesson.id}.png`,imageSize:[554,664],example:zhonggulouReference}));
+].map(lesson=>({...lesson,image:`./assets/zhonggulou/${lesson.id}.png`,imageSize:[554,664],example:zhonggulouReference,showExample:true}));
 export const zhonggulouLessonById=id=>zhonggulouLessons.find(l=>l.id===id)||zhonggulouLessons[0];
 export const zhonggulouViews=zhonggulouLessons.map(l=>({id:l.id,label:l.title,href:`#longhua/zhonggulou/${l.id}`}));
 export const bellDrumRoutes={bell:'#longhua/zhonggulou/bell',drum:'#longhua/zhonggulou/drum'};
