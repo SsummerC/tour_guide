@@ -45,3 +45,16 @@
 
 /* Image dimensions are data, never hard-coded for a new scenic area. */
 .lh-world{width:min(100cqw,var(--map-fit,177.6833156217cqh));aspect-ratio:var(--map-ratio,1672/941)}.lh-canvas{aspect-ratio:var(--map-ratio,1672/941)}.scenic-map-tools{background:#FFFAEF;border:1px solid #DDCFB2;left:12px;bottom:12px;width:auto;aspect-ratio:auto;padding:6px;gap:4px}.scenic-map-tools button{padding:7px 10px;color:#194D3C;font-weight:600;font-size:13px;text-align:left;white-space:nowrap}.scenic-map-tools button[aria-pressed=false]{text-decoration:line-through}.scenic-explorer:not(#longhua-view) .lh-banner{background-image:none}
+
+/* The close control stays outside the independently scrolling narration. */
+.lh-dialog.lh-notes-dialog{padding:0;overflow:hidden}
+.lh-notes-shell{display:flex;flex-direction:column;max-height:88dvh;min-height:0}
+.lh-notes-header{display:flex;flex:0 0 auto;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px 32px 18px;background:#fffdf8;border-bottom:1px solid #e3e1d8}
+.lh-notes-header .lh-kicker{font-size:14px;line-height:1.5;margin:0;color:#8b784e}
+.lh-notes-header h2{margin:6px 0 0}
+.lh-notes-header [data-close]{position:static;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid #e3e1d8;border-radius:8px;background:#fffdf8;color:#263c32;font-size:28px;line-height:1;cursor:pointer}
+.lh-notes-header [data-close]:hover{background:#edf1e7}
+.lh-notes-header [data-close]:focus-visible,.lh-notes-scroll:focus-visible{outline:2px solid #194d3c;outline-offset:-3px}
+.lh-notes-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 32px 24px}
+.lh-notes-scroll section:first-child{border-top:0;margin-top:0}
+@media(max-width:500px){.lh-notes-header{padding:18px 20px 14px;gap:12px}.lh-notes-scroll{padding:0 20px 20px}}

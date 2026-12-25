@@ -1,12 +1,14 @@
 // V33 reference implementation: same source images, map hotspot polygons, copy and routes.
 import {libraryRoute} from './cangjinglou-data.js?v=29';
 import {bellDrumRoutes} from './zhonggulou-data.js?v=28';
-import {narration,stops} from './longhua-data.js?v=8';
+import {stops} from './longhua-data.js?v=8';
+import {videoNarration as narration} from './longhua-video-narration.js?v=37';
 import {mapPolygons,overviewLead,extraMapStops} from './longhua-ui-data.js?v=33';
-import {mountExplorer} from './scenic-explorer.js?v=34';
+import {mountExplorer} from './scenic-explorer.js?v=37';
 const asset=n=>`./assets/longhua-course/${n}.webp`;
 const destinations={library:libraryRoute,...bellDrumRoutes,three:'#longhua/sansheng',main:'#longhua/daxiong',tower:'#longhua/tower',milet:'#longhua/milet',gate:'#longhua/gate',tianwang:'#longhua/tianwang',...Object.fromEntries(extraMapStops.map(s=>[s.id,s.href]))};
 export const longhuaExplorer={
+ narrationSource:'视频讲解词',
  name:'龙华寺',region:'上海 · 徐汇区',tagline:'千年古刹 · 弥勒道场',
  map:'./assets/longhua-course/panorama-3d-v33.png',mapSize:[1672,941],artworkToolbar:true,
  hotspots:[...stops,...extraMapStops].filter(s=>mapPolygons[s.id]&&destinations[s.id]).map(s=>({id:s.id,label:s.name,polygon:mapPolygons[s.id],href:destinations[s.id]})),
