@@ -1,5 +1,5 @@
 // Serve only the approved, version-pinned course video. Keep media out of the Worker bundle.
-const videoOrigin='https://raw.githubusercontent.com/SsummerC/tour_guide/6dcb813247e10a413255e47c69df6d898560f74e/sites/hushang-tour-guide/media/longhua-tianwang-v19.mp4?v=19';
+const videoOrigin='https://raw.githubusercontent.com/SsummerC/tour_guide/48d7aa56f683aae632cf10a987b930a53b7ab647/sites/hushang-tour-guide/media/longhua-immersive-20261221.mp4';
 export async function courseVideo(req,fetchMedia=fetch){
  if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405});
  const upstreamHeaders=new Headers({'Accept-Encoding':'identity'});

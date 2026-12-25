@@ -13,7 +13,7 @@ export const longhuaExplorer={
  cover:{src:asset('main'),alt:'龙华寺实景',caption:'龙华寺实景 · 用户提供素材'},
  facts:[{label:'历史积淀',value:'1700余年'},{label:'相传始建',value:'三国时期'},{label:'文化特色',value:'弥勒道场'}],
  introduction:overviewLead,tags:['千年古刹','伽蓝七堂','龙华晚钟'],links:[{href:'#longhua/guanyintang',label:'观音堂 · 千手千眼观音'}],
- video:{title:'天王殿沉浸式导览',src:'./media/longhua-tianwang-v19.mp4',poster:asset('kings')},narration
+ video:{title:'龙华寺沉浸式导览',src:'./media/longhua-immersive-20261221.mp4',poster:'./assets/longhua-course/longhua-immersive-20261221.jpg'},narration
 };
 let state;
 export function showLonghua(){

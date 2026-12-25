@@ -18,7 +18,7 @@ test('现有图片素材的完整三层输入可通过限制与热点对应校�
 test('景区首页复用真实V33地图、11个已确认看点、视频与完整讲解词',()=>{
  const html=renderExplorer(longhuaExplorer);
  assert.ok(html.includes('panorama-3d-v33.png'));assert.equal(longhuaExplorer.hotspots.length,11);
- assert.equal((html.match(/<polygon data-stop=/g)||[]).length,11);assert.ok(html.includes('longhua-tianwang-v19.mp4'));
+ assert.equal((html.match(/<polygon data-stop=/g)||[]).length,11);assert.ok(html.includes('longhua-immersive-20261221.mp4'));
  assert.ok(renderExplorerNotes(longhuaExplorer).includes('谢谢大家'));
  for(const h of longhuaExplorer.hotspots)assert.ok(h.href.startsWith('#longhua/'));
  const next=renderExplorer(explorerConfig(input));assert.ok(next.includes('scenic-map-tools'));assert.ok(next.includes('查看完整讲解词'));

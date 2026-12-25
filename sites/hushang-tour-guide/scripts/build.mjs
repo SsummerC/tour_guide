@@ -8,7 +8,7 @@ const api=(await readFile('worker/api.js','utf8')).replaceAll('export async func
 const media=(await readFile('worker/media.js','utf8')).replaceAll('export async function','async function');
 const code=api+'\n'+media+'\nconst assets='+JSON.stringify(assets)+';\nconst allowedScenes=new Set('+JSON.stringify(getMapPoints().map(p=>p.id))+');\n'+`
 export default {async fetch(req,env){
- const url=new URL(req.url);if(url.pathname==='/media/longhua-tianwang-v19.mp4')return courseVideo(req);if(url.pathname.startsWith('/api/'))return api(req,env,allowedScenes);
+ const url=new URL(req.url);if(url.pathname==='/media/longhua-immersive-20261221.mp4')return courseVideo(req);if(url.pathname.startsWith('/api/'))return api(req,env,allowedScenes);
  if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405});
  const asset=assets[url.pathname==='/'?'/index.html':url.pathname];if(!asset)return new Response('Not found',{status:404});
  return new Response(req.method==='HEAD'?null:Uint8Array.from(atob(asset[1]),c=>c.charCodeAt(0)),{headers:{'Content-Type':asset[0],'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'SAMEORIGIN'}});
