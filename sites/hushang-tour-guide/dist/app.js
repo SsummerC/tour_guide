@@ -8,7 +8,7 @@ import {showTower} from './tower.js?v=22';
 import {showMilet,leaveMilet} from './milet.js?v=34';
 import {showGate} from './gate.js?v=20';
 import {showTianwang} from './tianwang.js?v=14';
-import {showLonghua,leaveLonghua} from './longhua.js?v=37';
+import {showLonghua,leaveLonghua} from './longhua.js?v=38';
 import {matchGeneratedRoute,showGenerated,leaveGenerated} from './generated-course-router.js?v=34';
 import {openAccount} from './account.js?v=7';
 import {categories,publicUpdates,latestAnnouncement} from './domain.js';

@@ -2,7 +2,7 @@
 import {libraryRoute} from './cangjinglou-data.js?v=29';
 import {bellDrumRoutes} from './zhonggulou-data.js?v=28';
 import {stops} from './longhua-data.js?v=8';
-import {videoNarration as narration} from './longhua-video-narration.js?v=37';
+import {videoNarration as narration} from './longhua-video-narration.js?v=38';
 import {mapPolygons,overviewLead,extraMapStops} from './longhua-ui-data.js?v=33';
 import {mountExplorer} from './scenic-explorer.js?v=37';
 const asset=n=>`./assets/longhua-course/${n}.webp`;
